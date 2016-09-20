@@ -11,7 +11,7 @@ The request payload used to retrieve the NMK is:
 02 5c a0 00 00 00 1f 84 02 24 00 00  ...  00
 ```
 ##Response Payload
-There is one response returned for the request.
+One response is returned for the request.
 The response payload returns the NMK in bytes 13 through 28.
 
 ```
