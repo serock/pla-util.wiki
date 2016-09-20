@@ -1,4 +1,3 @@
-<!-- --- title: get-hfid manufacturer -->
 The `get-hfid manufacturer` command retrieves the manufacturer Human Friendly Identifier (HFID) from the connected adapter.
 
 ##Request Payload
