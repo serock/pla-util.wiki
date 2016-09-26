@@ -8,7 +8,10 @@ The request payload used to discover adapters is:
 01 70 a0 00 00 00 1f 84 01 a3 97 a2 55 53 be f1 fc f9 79 6b 52 14 13 e9 e2 00 00 00       00
 ```
 ##Response Payload
-One response is returned from each adapter that is not in power saving mode.
+One response is returned from each adapter, unless the adapter is
+* in power saving mode, or
+* in a different network; that is, the adapter has a different Network Membership Key (NMK).
+
 The response payload returns a Human Friendly Identifier (HFID) starting at byte 12.
 The length of the HFID is in byte 11.
 
