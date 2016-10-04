@@ -1,5 +1,5 @@
 The `check-nmk` command compares the Network Membership Key (NMK) generated from a pass phrase to the NMK retrieved from the connected adapter.
-The pass phrase entered by the user can have up to 64 ASCII characters where the allowed set of characters corresponds to ASCII codes 32 through 127.
+The pass phrase entered by the user can have up to 64 ASCII characters from the set of characters corresponding to ASCII codes 32 through 127.
 
 The length of the NMK is 16 bytes (128 bits).
 A single request retrieves the NMK.
