@@ -12,7 +12,7 @@ One response is returned from each adapter, unless the adapter is
 * in power saving mode, or
 * in a different network; that is, the adapter has a different Network Membership Key (NMK).
 
-The response payload returns a Human Friendly Identifier (HFID) starting at byte 12.
+The response payload returns the user Human Friendly Identifier (HFID) starting at byte 12.
 The length of the HFID is in byte 11.
 
 ```
