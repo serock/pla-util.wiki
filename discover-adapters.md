@@ -12,8 +12,24 @@ One response is returned from each adapter, unless the adapter is
 * in power saving mode, or
 * in a different network; that is, the adapter has a different Network Membership Key (NMK).
 
-The response payload returns the user Human Friendly Identifier (HFID) starting at byte 12.
-The length of the HFID is in byte 11.
+Byte 10 in the response payload identifies the network interface by which the adapter was accessed:
+
+Network Interface | Byte Value
+--- | ---
+Ethernet (MII1) | 1
+Power Line (PLC) | 2
+
+Byte 11 is the length of the user Human Friendly Identifier (HFID). The maximum length is 64 bytes.
+
+The user HFID starts at byte 12.
+
+```
+         04          08          12  ...
+02 71 a0 00 00 00 1f 84 01 ## ## ##  ...
+```
+
+###Example
+The example response payload is provided below.
 
 ```
          04          08          12          16          20          24          28          32          36          40          44          48          52          56          60
