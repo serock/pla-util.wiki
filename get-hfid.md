@@ -26,7 +26,7 @@ The HFID is padded with zeroes to a length of 64 bytes.
 ```
 
 ###Example
-The example response payload below is a user HFID.
+The example response payload below includes a user HFID.
 
 ```
          04          08          12          16          20          24          28          32          36          40          44          48          52          56          60          64  ...  76
