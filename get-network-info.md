@@ -8,13 +8,13 @@ The command accepts one argument:
 The request payload used to retrieve information about only the member networks is:
 ```
          04          08          12  ...  46
-02:28:a0:00:00:00:1f:84:01:00:00:00  ...  00
+02 28 a0 00 00 00 1f 84 01 00 00 00  ...  00
 ```
 
 The request payload used to retrieve information about any networks is:
 ```
          04          08          12  ...  46
-02:28:a0:00:00:00:1f:84:01:00:01:00  ...  00
+02 28 a0 00 00 00 1f 84 01 00 01 00  ...  00
 ```
 ##Response Payload
 The number of networks is returned in byte 10.
@@ -22,7 +22,7 @@ If no networks were found, the response payload would be:
 
 ```
          04          08          12  ...  46
-02:29:a0:00:00:00:1f:84:01:00:00:00  ...  00
+02 29 a0 00 00 00 1f 84 01 00 00 00  ...  00
 ```
 
 If one or more networks were found, a list of network information data structures begins at byte 11.
@@ -48,7 +48,7 @@ If one network was found, the response payload would be:
 
 ```
          04          08          12          16          20          24          28          32          36  ...  46
-02:29:a0:00:00:00:1f:84:01:01:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:##:00  ...  00
+02 29 a0 00 00 00 1f 84 01 01 ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## 00  ...  00
 ```
 
 ###Station Role
