@@ -1,8 +1,8 @@
 The `get-network-info` command retrieves information about HomePlug AV networks from the connected adapter.
 The command accepts one argument:
 
-* member - return information about only the networks in which the connected adapter is a member
-* any - return information about any networks
+* `member` - return information about only the networks in which the connected adapter is a member
+* `any` - return information about any networks
 
 ##Request Payload
 The request payload used to retrieve information about only the member networks is:
