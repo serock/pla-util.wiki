@@ -29,7 +29,7 @@ The user HFID starts at byte 12.
 ```
 
 ###Example
-The example response payload is provided below.
+An example response payload is provided below.
 
 ```
          04          08          12          16          20          24          28          32          36          40          44          48          52          56          60
