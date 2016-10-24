@@ -1,4 +1,4 @@
-The `discover-adapters` command returns a list of power adapters.
+The `discover` command returns a list of power adapters.
 
 ##Request Payload
 The request payload is sent to the broadcast MAC address, `ff:ff:ff:ff:ff:ff`.
