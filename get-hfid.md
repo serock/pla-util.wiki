@@ -4,7 +4,7 @@ The command accepts one argument:
 * `manufacturer` - return the manufacturer HFID
 * `user` - return the user HFID
 
-##Request Payload
+## Request Payload
 The request payload used to retrieve the manufacturer HFID is:
 ```
          04          08          12  ...  46
@@ -16,7 +16,7 @@ The request payload used to retrieve the user HFID is:
          04          08          12  ...  46
 02 5c a0 00 00 00 1f 84 02 25 00 00  ...  00
 ```
-##Response Payload
+## Response Payload
 The response payload returns the HFID starting at byte 13.
 The HFID is padded with zeroes to a length of 64 bytes.
 
@@ -25,7 +25,7 @@ The HFID is padded with zeroes to a length of 64 bytes.
 02 5d a0 00 00 00 1f 84 02 01 40 00 ## ## ## ##  ...  ##
 ```
 
-###Example
+### Example
 The example response payload below includes a user HFID.
 
 ```
