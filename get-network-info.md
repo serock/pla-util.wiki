@@ -4,7 +4,7 @@ The command accepts one argument:
 * `member` - return information about only the networks in which the connected adapter is a member
 * `any` - return information about any networks
 
-##Request Payload
+## Request Payload
 The request payload used to retrieve information about only the member networks is:
 ```
          04          08          12  ...  46
@@ -16,7 +16,7 @@ The request payload used to retrieve information about any networks is:
          04          08          12  ...  46
 02 28 a0 00 00 00 1f 84 01 00 01 00  ...  00
 ```
-##Response Payload
+## Response Payload
 The number of networks is returned in byte 10.
 If no networks were found, the response payload would be:
 
@@ -51,7 +51,7 @@ If one network was found, the response payload would be:
 02 29 a0 00 00 00 1f 84 01 01 ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## 00  ...  00
 ```
 
-###Station Role
+### Station Role
 
 Station Role | Byte Value
 --- | ---
@@ -61,14 +61,14 @@ STA | 2
 CCO | 3
 BACKUP\_CCO | 4
 
-###Network Kind
+### Network Kind
 
 Network Kind | Byte Value
 --- | ---
 IN\_HOME\_NETWORK | 0
 ACCESS\_NETWORK | 1
 
-###Status
+### Status
 
 Status | Byte Value
 --- | ---
