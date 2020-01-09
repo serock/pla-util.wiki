@@ -4,13 +4,13 @@ The pass phrase entered by the user can have up to 64 ASCII characters from the 
 The length of the NMK is 16 bytes (128 bits).
 A single request retrieves the NMK.
 
-##Request Payload
+## Request Payload
 The request payload used to retrieve the NMK is:
 ```
          04          08          12  ...  46
 02 5c a0 00 00 00 1f 84 02 24 00 00  ...  00
 ```
-##Response Payload
+## Response Payload
 One response is returned for the request.
 The response payload returns the NMK in bytes 13 through 28.
 
@@ -19,7 +19,7 @@ The response payload returns the NMK in bytes 13 through 28.
 02 5d a0 00 00 00 1f 84 02 01 10 00 ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## 00 00 00 00  ...  00
 ```
 
-###Example
+### Example
 If bytes 13 through 28 in the response payload were
 
 ```
