@@ -6,7 +6,7 @@ For example, `ABCD-EFGH-IJKL-MNOP`.
 The length of the DAK is 16 bytes (128 bits).
 Four different requests retrieve the complete DAK. Each request retrieves 4 bytes of the DAK.
 
-##Request Payloads
+## Request Payloads
 The 4 request payloads used to retrieve the DAK are:
 ```
          04          08          12  ...  46
@@ -15,7 +15,7 @@ The 4 request payloads used to retrieve the DAK are:
 02 5c a0 00 00 00 1f 84 04 0b 00 00  ...  00
 02 5c a0 00 00 00 1f 84 05 0c 00 00  ...  00
 ```
-##Response Payloads
+## Response Payloads
 One response is returned for each request.
 Each response payload returns 4 bytes of the DAK in bytes 13 through 16.
 
@@ -27,7 +27,7 @@ Each response payload returns 4 bytes of the DAK in bytes 13 through 16.
 02 5d a0 00 00 00 1f 84 05 04 01 00 ## ## ## ## 00 00 00 00  ...  00
 ```
 
-###Example
+### Example
 If bytes 13 through 16 in the 4 response payloads were
 
 ```
