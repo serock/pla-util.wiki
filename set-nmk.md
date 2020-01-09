@@ -5,14 +5,14 @@ The length of the NMK is 16 bytes (128 bits).
 
 The NMK is generated from the pass phrase using the algorithm provided in the *HomePlug Green PHY Specification Release Version 1.1.1*.
 
-##Request Payload
+## Request Payload
 The request payload provides the NMK in bytes 10 through 25.
 ```
          04          08          12          16          20          24          28  ...  46
 02 18 a0 00 00 00 1f 84 01 ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## 00 01 00  ...  00
 ```
 
-##Response Payload
+## Response Payload
 The expected response payload is provided below.
 
 ```
