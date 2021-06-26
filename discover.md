@@ -14,10 +14,13 @@ One response is returned from each adapter, unless the adapter is
 
 Byte 10 in the response payload identifies the network interface by which the adapter was accessed:
 
-Network Interface | Byte Value
+Byte Value | Network Interface
 --- | ---
-Ethernet (MII1) | 1
-Power Line (PLC) | 2
+0 | mii0
+1 | mii1
+2 | PLC
+3 | PLC
+4 | SDR
 
 Byte 11 is the length of the user Human Friendly Identifier (HFID). The maximum length is 64 bytes.
 
