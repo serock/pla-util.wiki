@@ -58,7 +58,7 @@ One response is returned from each adapter, unless the adapter is
 ### MME Details
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
 | Unknown | 22 | 1 | Unknown (`0x01`) |
 | Interface | 23 | 1 | `0x00` : MII0<br/>`0x01` : MII1<br/>`0x02` : PLC<br/>`0x03` : PLC<br/>`0x04` : SDR | 
 | Len | 24 | 1 | Length of HFID |
