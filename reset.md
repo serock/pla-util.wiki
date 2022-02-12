@@ -39,7 +39,7 @@ Data (46 bytes)
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
 
-## Response Message
+## Confirm Message
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | ODA | 0 &ndash; 5 | 6 | Original Destination Address |
@@ -57,7 +57,7 @@ Data (46 bytes)
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
 | Unknown | 22 | 1 | Unknown (`0x01`) |
 
-### Sample Packet Capture of Response Message
+### Sample Packet Capture of Confirm Message
 ```
 No.     Time           Source                Destination           Protocol Length Info
       2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
