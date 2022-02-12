@@ -1,35 +1,128 @@
-The `get-hfid` command retrieves a Human Friendly Identifier (HFID) from the connected adapter.
+The `get-hfid` command retrieves a Human Friendly Identifier (HFID) from a power line adapter.
 The command accepts one argument:
 
-* `manufacturer` - return the manufacturer HFID
-* `user` - return the user HFID
+* `manufacturer` - return the manufacturer-set HFID
+* `user` - return the user-set HFID
 
-## Request Payload
-The request payload used to retrieve the manufacturer HFID is:
+## Request Message
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| ODA | 0 &ndash; 5 | 6 | Original Destination Address |
+| OSA | 6 &ndash; 11 | 6 | Original Source Address |
+| MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
+| MMV | 14 | 1 | Management Message Version (`0x02`) |
+| MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa05c`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| MME | 19 &ndash; 23 | 5 | Management Message Entry |
+| MME PAD | 24 &ndash; 59 | 36 | MME padding (`0x00` &hellip; `0x00`) |
+
+### MME Details
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
+| Unknown | 22 | 1 | Unknown (`0x02`) |
+| HFID Type | 23 | 1 | `0x1b` : Manufacturer-set<br/>`0x25` : User-set |
+
+### Sample Packet Capture of Request Message for Manufacturer-set HFID
 ```
-         04          08          12  ...  46
-02 5c a0 00 00 00 1f 84 02 1b 00 00  ...  00
+No.     Time           Source                Destination           Protocol Length Info
+      1 0.000000000    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   60     Ethernet II
+
+Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
+Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
+    Destination: c4:12:f5:03:04:05
+    Source: 4c:ed:fb:00:01:02
+    Type: Unknown (0x8912)
+Data (46 bytes)
+    Data: 025ca00000001f84021b0000000000000000000000000000000000000000000000000000…
+    [Length: 46]
+
+0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
+0010  a0 00 00 00 1f 84 02 1b  00 00 00 00 00 00 00 00   ........ ........
+0020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
+0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
 
-The request payload used to retrieve the user HFID is:
+### Sample Packet Capture of Request Message for User-set HFID
 ```
-         04          08          12  ...  46
-02 5c a0 00 00 00 1f 84 02 25 00 00  ...  00
-```
-## Response Payload
-The response payload returns the HFID starting at byte 13.
-The HFID is padded with zeroes to a length of 64 bytes.
+No.     Time           Source                Destination           Protocol Length Info
+      1 0.000000000    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   60     Ethernet II
 
-```
-         04          08          12          16  ...  76
-02 5d a0 00 00 00 1f 84 02 01 40 00 ## ## ## ##  ...  ##
+Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
+Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
+    Destination: c4:12:f5:03:04:05
+    Source: 4c:ed:fb:00:01:02
+    Type: Unknown (0x8912)
+Data (46 bytes)
+    Data: 025ca00000001f8402250000000000000000000000000000000000000000000000000000…
+    [Length: 46]
+
+0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
+0010  a0 00 00 00 1f 84 02 25  00 00 00 00 00 00 00 00   .......% ........
+0020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
+0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
 
-### Example
-The example response payload below includes a user HFID.
+## Confirm Message
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| ODA | 0 &ndash; 5 | 6 | Original Destination Address |
+| OSA | 6 &ndash; 11 | 6 | Original Source Address |
+| MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
+| MMV | 14 | 1 | Management Message Version (`0x02`) |
+| MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa05d`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| MME | 19 &ndash; 89 | 71 | Management Message Entry |
 
+### MME Details
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
+| Unknown | 22 | 1 | Unknown (`0x02`) |
+| Unknown | 23 | 1 | Unknown (`0x01`) |
+| Length | 24 &ndash; 25 | 2 | HFID length (`0x0040`) |
+| HFID | 26 &ndash; 89 | 64 | HFID padded with NUL characters |
+
+### Sample Packet Capture of Confirm Message for Manufacturer-set HFID
 ```
-         04          08          12          16          20          24          28          32          36          40          44          48          52          56          60          64  ...  76
-02 5d a0 00 00 00 1f 84 02 01 40 00 44 48 50 37 30 30 41 56 41 31 5f 46 57 31 30 31 62 30 31 5f 46 57 44 61 74 65 5f 31 32 5f 4d 61 72 5f 32 30 31 35 5f 43 53 5f 33 31 38 31 30 34 31 37 00 00  ...  00
-                                     D  H  P  7  0  0  A  V  A  1  _  F  W  1  0  1  B  0  1  _  F  W  D  a  t  e  _  1  2  _  M  a  r  _  2  0  1  5  _  C  S  _  3  1  8  1  0  4  1  7
+No.     Time           Source                Destination           Protocol Length Info
+      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   90     Ethernet II
+
+Frame 2: 90 bytes on wire (720 bits), 90 bytes captured (720 bits) on interface eth0, id 0
+Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
+    Destination: 4c:ed:fb:00:01:02
+    Source: c4:12:f5:03:04:05
+    Type: Unknown (0x8912)
+Data (76 bytes)
+    Data: 025da00000001f8402014000444850373030415641315f46573130316230315f46574461…
+    [Length: 76]
+
+0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
+0010  a0 00 00 00 1f 84 02 01  40 00 44 48 50 37 30 30   ........ @.DHP700
+0020  41 56 41 31 5f 46 57 31  30 31 62 30 31 5f 46 57   AVA1_FW1 01b01_FW
+0030  44 61 74 65 5f 31 32 5f  4d 61 72 5f 32 30 31 35   Date_12_ Mar_2015
+0040  5f 43 53 5f 33 31 38 31  30 34 31 37 0a 00 00 00   _CS_3181 0417....
+0050  00 00 00 00 00 00 00 00  00 00                     ........ ..
+```
+
+### Sample Packet Capture of Confirm Message for User-set HFID
+```
+No.     Time           Source                Destination           Protocol Length Info
+      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   90     Ethernet II
+
+Frame 2: 90 bytes on wire (720 bits), 90 bytes captured (720 bits) on interface eth0, id 0
+Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
+    Destination: 4c:ed:fb:00:01:02
+    Source: c4:12:f5:03:04:05
+    Type: Unknown (0x8912)
+Data (76 bytes)
+    Data: 025da00000001f8402014000736d616c6c2d626564726f6f6d0000000000000000000000…
+    [Length: 76]
+
+0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
+0010  a0 00 00 00 1f 84 02 01  40 00 73 6d 61 6c 6c 2d   ........ @.small-
+0020  62 65 64 72 6f 6f 6d 00  00 00 00 00 00 00 00 00   bedroom. ........
+0030  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
+0040  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
+0050  00 00 00 00 00 00 00 00  00 00                     ........ ..
 ```
