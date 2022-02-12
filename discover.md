@@ -39,8 +39,8 @@ Data (46 bytes)
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
 
-## Response Message
-One response is returned from each adapter, unless the adapter is
+## Confirm Message
+One confirm is returned from each adapter, unless the adapter is
 * in power saving mode, or
 * in a different network; that is, the adapter has a different Network Membership Key (NMK).
 
@@ -64,7 +64,7 @@ One response is returned from each adapter, unless the adapter is
 | Len | 24 | 1 | Length of HFID |
 | User-set HFID | &ndash; | 0 &ndash; 64 | User-set Human Friendly Identifier |
 
-### Sample Packet Captures of Response Messages
+### Sample Packet Captures of Confirm Messages
 ```
 No.     Time           Source                Destination           Protocol Length Info
       2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
