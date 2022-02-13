@@ -17,7 +17,7 @@ The `discover` command returns a list of power line adapters.
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
 | Unknown | 22 | 1 | Unknown (`0x01`) |
-| Sig | 23 &ndash; 38 | 16 | Gigle Signature<br/>(`0xa3 0x97 0xa2 0x55 0x53 0xbe 0xf1 0xfc 0xf9 0x79 0x6b 0x52 0x14 0x13 0xe9 0xe2`) |
+| Sig | 23 &ndash; 38 | 16 | Gigle Signature<br />(`0xa3 0x97 0xa2 0x55 0x53 0xbe 0xf1 0xfc 0xf9 0x79 0x6b 0x52 0x14 0x13 0xe9 0xe2`) |
 
 ### Sample Packet Capture of Request Message
 ```
@@ -60,7 +60,7 @@ One confirm is returned from each adapter, unless the adapter is
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
 | Unknown | 22 | 1 | Unknown (`0x01`) |
-| Interface | 23 | 1 | `0x00` : MII0<br/>`0x01` : MII1<br/>`0x02` : PLC<br/>`0x03` : PLC<br/>`0x04` : SDR | 
+| Interface | 23 | 1 | `0x00` : MII0<br />`0x01` : MII1<br />`0x02` : PLC<br />`0x03` : PLC<br />`0x04` : SDR | 
 | Len | 24 | 1 | Length of HFID |
 | User-set HFID | &ndash; | 0 &ndash; 64 | User-set Human Friendly Identifier |
 
