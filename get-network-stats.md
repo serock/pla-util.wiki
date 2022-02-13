@@ -1,0 +1,90 @@
+The `get-network-stats` command retrieves average PHY data rates between power line adapters.
+
+## Request Message
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| ODA | 0 &ndash; 5 | 6 | Original Destination Address |
+| OSA | 6 &ndash; 11 | 6 | Original Source Address |
+| MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
+| MMV | 14 | 1 | Management Message Version (`0x02`) |
+| MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa02c`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| MME | 19 &ndash; 23 | 12 | Management Message Entry |
+| MME PAD | 31 &ndash; 59 | 29 | MME padding (`0x00` &hellip; `0x00`) |
+
+### MME Details
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
+| Unknown | 22 | 1 | Unknown (`0x01`) |
+| Unknown | 23 | 1 | Unknown (`0x00`) |
+| NID | 24 &ndash; 30 | 7 | `0x036b6695e6f2b0` : Default NID of `HomePlugAV` network password and Simple Connect security level |
+
+### Sample Packet Capture of Request Message
+```
+No.     Time           Source                Destination           Protocol Length Info
+      1 0.295963352    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   60     Ethernet II
+
+Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
+Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
+    Destination: c4:12:f5:03:04:05
+    Source: 4c:ed:fb:00:01:02
+    Type: Unknown (0x8912)
+Data (46 bytes)
+    Data: 022ca00000001f840100b0f2e695666b0300000000000000000000000000000000000000…
+    [Length: 46]
+
+0000  c4 12 f5 03 04 05 4c ed  fb 00 01 12 89 12 02 2c   ......L. .......,
+0010  a0 00 00 00 1f 84 01 00  b0 f2 e6 95 66 6b 03 00   ........ ....fk..
+0020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
+0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
+```
+
+## Confirm Message
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| ODA | 0 &ndash; 5 | 6 | Original Destination Address |
+| OSA | 6 &ndash; 11 | 6 | Original Source Address |
+| MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
+| MMV | 14 | 1 | Management Message Version (`0x02`) |
+| MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa02d`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| MME | &ndash; | &ndash; | Management Message Entry |
+| MME PAD | &ndash; | &ndash; | MME padding (`0x00` &hellip; `0x00`) |
+
+### MME Details
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
+| Unknown | 22 | 1 | Unknown (`0x01`) |
+| NumPLAs | 23 | 1 | Number of other PLAs |
+| DA 1 | 24 &ndash; 29 | 6 | Destination MAC Address of PLA 1 |
+| TxRate | 30 &ndash; 31 | 2 | Average PHY data rate in megabits per second to DA 1<br />(bits 2 &ndash; 0 in octet 31, bits 7 &ndash; 0 in octet 30) |
+| TxSB | 31 | 1 | Tx Spot Beamforming? (bit 3)<br />`0b0` : No SB<br />`0b1` : SB |
+| TxSignal | 31 | 1 | Tx Signal (bits 5 &ndash; 4)<br />`0b00` : SISO1<br />`0b01` : SISO2<br />`0b10` : MIMO<br />`0b11` : SISO_ONLY |
+| TxSpec 1 | 31 | 1 | Tx Specification (bits 7 &ndash; 6)<br />`0b00` : HPAV 1.1<br />`0b01` : HPAV 2.0<br />`0b10` : IEEE 1901<br />`0b11` : IEEE 1901 |
+| RxRate | 32 &ndash; 33 | 2 | Average PHY data rate in megabits per second from DA 1<br />(bits 2 &ndash; 0 in octet 33, bits 7 &ndash; 0 in octet 32) |
+| RxSB | 33 | 1 | Rx Spot Beamforming? (bit 3)<br />`0b0` : No SB<br />`0b1` : SB |
+| RxSignal | 33 | 1 | Rx Signal (bits 5 &ndash; 4)<br />`0b00` : SISO1<br />`0b01` : SISO2<br />`0b10` : MIMO<br />`0b11` : SISO_ONLY |
+| RxSpec 1 | 33 | 1 | Rx Specification (bits 7 &ndash; 6)<br />`0b00` : HPAV 1.1<br />`0b01` : HPAV 2.0<br />`0b10` : IEEE 1901<br />`0b11` : IEEE 1901 |
+| ... |
+
+### Sample Packet Capture of Confirm Message
+```
+No.     Time           Source                Destination           Protocol Length Info
+      2 0.296379587    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+
+Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
+Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
+    Destination: 4c:ed:fb:00:01:02
+    Source: c4:12:f5:03:04:05
+    Type: Unknown (0x8912)
+Data (46 bytes)
+    Data: 022da00000001f840101c412f50304069f69656900000000000000000000000000000000…
+    [Length: 46]
+
+0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 2d   L....... .......-
+0010  a0 00 00 00 1f 84 01 01  c4 12 f5 03 04 06 9f 69   ........ .......i
+0020  65 69 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ei...... ........
+0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
+```
