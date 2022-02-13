@@ -21,7 +21,7 @@ The command accepts one argument:
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
 | Unknown | 22 | 1 | Unknown (`0x02`) |
-| HFID Type | 23 | 1 | `0x1b` : Manufacturer-set<br/>`0x25` : User-set |
+| HFID Type | 23 | 1 | `0x1b` : Manufacturer-set<br />`0x25` : User-set |
 
 ### Sample Packet Capture of Request Message for Manufacturer-set HFID
 ```
