@@ -57,8 +57,8 @@ Data (46 bytes)
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
 | Unknown | 22 | 1 | Unknown (`0x01`) |
-| NumPLAs | 23 | 1 | Number of other PLAs |
-| DA 1 | 24 &ndash; 29 | 6 | Destination MAC Address of PLA 1 |
+| NumSTAs | 23 | 1 | Number of other STAs |
+| DA 1 | 24 &ndash; 29 | 6 | Destination MAC Address of STA 1 |
 | TxRate | 30 &ndash; 31 | 2 | Average PHY data rate in megabits per second to DA 1<br />(bits 2 &ndash; 0 in octet 31, bits 7 &ndash; 0 in octet 30) |
 | TxSB | 31 | 1 | Tx Spot Beamforming? (bit 3)<br />`0b0` : No SB<br />`0b1` : SB |
 | TxSignal | 31 | 1 | Tx Signal (bits 5 &ndash; 4)<br />`0b00` : SISO1<br />`0b01` : SISO2<br />`0b10` : MIMO<br />`0b11` : SISO_ONLY |
