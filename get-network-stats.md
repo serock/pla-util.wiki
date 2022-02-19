@@ -53,7 +53,7 @@ Data (46 bytes)
 | MME PAD | &ndash; | &ndash; | MME padding (`0x00` &hellip; `0x00`) |
 
 ### MME Details
-| Field | Octet Number | Field Size (Octets) | Bits | Definition |
+| Field | Octet Number | Field Size (Octets) | Bits (LSB 0) | Definition |
 | --- | :---: | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
 | Unknown | 22 | 1 | | Unknown (`0x01`) |
