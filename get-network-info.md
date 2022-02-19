@@ -82,10 +82,10 @@ Data (46 bytes)
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
 | Unknown | 22 | 1 | Unknown (`0x01`) |
 | NumNWs | 23 | 1 | Number of AVLNs (N) |
-| NWINFO[0] | &ndash; | 19 | Network information of the first AVLN |
+| NWINFO[1] | &ndash; | 19 | Network information of the first AVLN |
 | &vellip; | | | |
 | NWINFO[N] | &ndash; | 19 | Network information of the last AVLN |
-| BackupCCoMACAddr[0] | &ndash; | 6 | Backup Central Coordinator MAC address of the first AVLN |
+| BackupCCoMACAddr[1] | &ndash; | 6 | Backup Central Coordinator MAC address of the first AVLN |
 | &vellip; | | | |
 | BackupCCoMACAddr[N] | &ndash; | 6 | Backup Central Coordinator MAC address of the last AVLN |
 
