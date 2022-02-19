@@ -70,7 +70,7 @@ Data (46 bytes)
 | RxSignal 1 | 33 | 2 bits | 5 &ndash; 4 | Rx Signal<br />`0b00` : SISO1<br />`0b01` : SISO2<br />`0b10` : MIMO<br />`0b11` : SISO_ONLY |
 | RxSpec 1 | 33 | 2 bits | 7 &ndash; 6 | Rx Specification<br />`0b00` : HPAV 1.1<br />`0b01` : HPAV 2.0<br />`0b10` : IEEE 1901<br />`0b11` : IEEE 1901 |
 | DA 2 | 34 &ndash; 39 | 6 | | Destination MAC Address of STA 2 |
-| ... |
+| &vellip; |
 
 ### Sample Packet Capture of Confirm Message
 ```
