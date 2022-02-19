@@ -64,62 +64,67 @@ Data (46 bytes)
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
 
-## Response Payload
-The number of networks is returned in byte 10.
-If no networks were found, the response payload would be:
+## Confirm Message
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| ODA | 0 &ndash; 5 | 6 | Original Destination Address |
+| OSA | 6 &ndash; 11 | 6 | Original Source Address |
+| MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
+| MMV | 14 | 1 | Management Message Version (`0x02`) |
+| MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa029`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| MME | &ndash; | &ndash; | Management Message Entry |
+| MME PAD | &ndash; | &ndash; | MME padding (`0x00` &hellip; `0x00`) |
 
+### MME Details
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
+| Unknown | 22 | 1 | Unknown (`0x01`) |
+| NumNWs | 23 | 1 | Number of AVLNs (N) |
+| NWINFO[0] | &ndash; | 19 | Network information of the first AVLN |
+| &vellip; | | | |
+| NWINFO[N] | &ndash; | 19 | Network information of the last AVLN |
+| BackupCCoMACAddr[0] | &ndash; | 6 | Backup Central Coordinator MAC address of the first AVLN |
+| &vellip; | | | |
+| BackupCCoMACAddr[N] | &ndash; | 6 | Backup Central Coordinator MAC address of the last AVLN |
+
+#### NWINFO Format
+| Field | Octet Number | Field Size (Octets) | Bits (LSB&nbsp;0) | Definition |
+| --- | :---: | :---: | :---: | --- |
+| NID | 0 &ndash; 5 | 6 | | Network Identifier (least significant bits) |
+| NID | 6 | 6 bits | 5 &ndash; 0 | Network Identifier (most significant bits) |
+| SNID | 7 | 1 | | Short Network Identifier |
+| TEI | 8 | 1 | | Terminal Equipment Identifier of STA in AVLN |
+| StationRole | 9 | 1 | | Role of STA in AVLN<br />`0x00` : UNASSOC\_STA<br />`0x01` : UNASSOC\_CCO<br />`0x02` : STA<br />`0x03` : CCO<br />`0x04` : BACKUP\_CCO |
+| CCoMACAddr| 10 &ndash; 15 | 6 | | Central Coordinator MAC address |
+| NWKind | 16 | 1 | | Kind of network<br />`0x00` : IN\_HOME\_NETWORK<br />`0x01` : ACCESS\_NETWORK |
+| NumCoordNWs | 17 | 1 | | Number of coordinating networks |
+| Status | 18 | 1 | | Status of STA in AVLN<br />`0x00` : JOINED<br />`0x01` : NOT\_JOINED\_HAVE\_NMK<br />`0x02` : NOT\_JOINED\_NO\_NMK |
+
+##### NID Format
+| Field | Octet Number | Field Size (Octets) | Bits (LSB&nbsp;0) | Definition |
+| --- | :---: | :---: | :---: | --- |
+| NIDOffset | 0 &ndash; 5 | 6 | | NID Offset (least significant bits) |
+| NIDOffset | 6 | 4 bits | 3 &ndash; 0 | NID Offset (most significant bits) |
+| SL | 6 | 2 bits | 5 &ndash; 4 | Security Level<br />`0b00` : Simple Connect<br />`0b01` : High Security |
+
+### Sample Packet Capture of Confirm Message
 ```
-         04          08          12  ...  46
-02 29 a0 00 00 00 1f 84 01 00 00 00  ...  00
+No.     Time           Source                Destination           Protocol Length Info
+      2 0.564426318    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+
+Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
+Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
+    Destination: 4c:ed:fb:00:01:02
+    Source: c4:12:f5:03:04:05
+    Type: Unknown (0x8912)
+Data (46 bytes)
+    Data: 0229a00000001f84010177665544332211070a02c412f503040600000000000000000000…
+    [Length: 46]
+
+0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 29   L....... .......)
+0010  a0 00 00 00 1f 84 01 01  77 66 55 44 33 22 11 07   ........ wfUD3"..
+0020  0a 02 c4 12 f5 03 04 06  00 00 00 00 00 00 00 00   ........ ........
+0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
-
-If one or more networks were found, a list of network information data structures begins at byte 11.
-Each data structure is 19 bytes:
-
-Field | Size
---- | ---
-Network Identifier (NID)| 7 bytes
-Short Network Identifier (SNID) | 1 byte
-Terminal Equipment Identifier (TEI) | 1 byte
-Station Role | 1 byte
-Central Coordinator (CCo) MAC Address | 6 bytes
-Network Kind | 1 byte
-Number of Coordinating Networks | 1 byte
-Status | 1 byte
-
-A list of Backup Central Coordinator (BCCo) MAC addresses follows the list of network information data structures.
-Each MAC address is 6 bytes.
-The first MAC address is associated with the first network information data structure,
-the second MAC address is associated with the second network information data structure, etc.
-
-If one network was found, the response payload would be:
-
-```
-         04          08          12          16          20          24          28          32          36  ...  46
-02 29 a0 00 00 00 1f 84 01 01 ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## 00  ...  00
-```
-
-### Station Role
-
-Station Role | Byte Value
---- | ---
-UNASSOC\_STA | 0
-UNASSOC\_CCO | 1
-STA | 2
-CCO | 3
-BACKUP\_CCO | 4
-
-### Network Kind
-
-Network Kind | Byte Value
---- | ---
-IN\_HOME\_NETWORK | 0
-ACCESS\_NETWORK | 1
-
-### Status
-
-Status | Byte Value
---- | ---
-JOINED | 0
-NOT\_JOINED\_HAVE\_NMK | 1
-NOT\_JOINED\_NO\_NMK | 2
