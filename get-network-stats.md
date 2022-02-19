@@ -9,7 +9,7 @@ The `get-network-stats` command retrieves average PHY data rates between power l
 | MMV | 14 | 1 | Management Message Version (`0x02`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa02c`) |
 | FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
-| MME | 19 &ndash; 23 | 12 | Management Message Entry |
+| MME | 19 &ndash; 30 | 12 | Management Message Entry |
 | MME PAD | 31 &ndash; 59 | 29 | MME padding (`0x00` &hellip; `0x00`) |
 
 ### MME Details
@@ -53,20 +53,22 @@ Data (46 bytes)
 | MME PAD | &ndash; | &ndash; | MME padding (`0x00` &hellip; `0x00`) |
 
 ### MME Details
-| Field | Octet Number | Field Size (Octets) | Definition |
-| --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x01`) |
-| NumSTAs | 23 | 1 | Number of other STAs |
-| DA 1 | 24 &ndash; 29 | 6 | Destination MAC Address of STA 1 |
-| TxRate | 30 &ndash; 31 | 2 | Average PHY data rate in megabits per second to DA 1<br />(bits 2 &ndash; 0 in octet 31, bits 7 &ndash; 0 in octet 30) |
-| TxSB | 31 | 1 | Tx Spot Beamforming? (bit 3)<br />`0b0` : No SB<br />`0b1` : SB |
-| TxSignal | 31 | 1 | Tx Signal (bits 5 &ndash; 4)<br />`0b00` : SISO1<br />`0b01` : SISO2<br />`0b10` : MIMO<br />`0b11` : SISO_ONLY |
-| TxSpec 1 | 31 | 1 | Tx Specification (bits 7 &ndash; 6)<br />`0b00` : HPAV 1.1<br />`0b01` : HPAV 2.0<br />`0b10` : IEEE 1901<br />`0b11` : IEEE 1901 |
-| RxRate | 32 &ndash; 33 | 2 | Average PHY data rate in megabits per second from DA 1<br />(bits 2 &ndash; 0 in octet 33, bits 7 &ndash; 0 in octet 32) |
-| RxSB | 33 | 1 | Rx Spot Beamforming? (bit 3)<br />`0b0` : No SB<br />`0b1` : SB |
-| RxSignal | 33 | 1 | Rx Signal (bits 5 &ndash; 4)<br />`0b00` : SISO1<br />`0b01` : SISO2<br />`0b10` : MIMO<br />`0b11` : SISO_ONLY |
-| RxSpec 1 | 33 | 1 | Rx Specification (bits 7 &ndash; 6)<br />`0b00` : HPAV 1.1<br />`0b01` : HPAV 2.0<br />`0b10` : IEEE 1901<br />`0b11` : IEEE 1901 |
+| Field | Octet Number | Field Size (Octets) | Bits | Definition |
+| --- | :---: | :---: | :---: | --- |
+| OUI | 19 &ndash; 21 | 3 | | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
+| Unknown | 22 | 1 | | Unknown (`0x01`) |
+| NumSTAs | 23 | 1 | | Number of other STAs |
+| DA 1 | 24 &ndash; 29 | 6 | | Destination MAC Address of STA 1 |
+| TxRate LSB 1 | 30 | 1 | 7 &ndash; 0| Average PHY data rate in megabits per second to DA 1<br />(least significant byte) |
+| TxRate MSB 1 | 31 | 1 | 2 &ndash; 0| Average PHY data rate in megabits per second to DA 1<br />(most significant byte) |
+| TxSB 1 | 31 | | 3 | Tx Spot Beamforming?<br />`0b0` : No SB<br />`0b1` : SB |
+| TxSignal 1 | 31 | | 5 &ndash; 4 | Tx Signal<br />`0b00` : SISO1<br />`0b01` : SISO2<br />`0b10` : MIMO<br />`0b11` : SISO_ONLY |
+| TxSpec 1 | 31 | | 7 &ndash; 6 | Tx Specification<br />`0b00` : HPAV 1.1<br />`0b01` : HPAV 2.0<br />`0b10` : IEEE 1901<br />`0b11` : IEEE 1901 |
+| RxRate LSB 1 | 32 | 1 | 7 &ndash; 0 | Average PHY data rate in megabits per second from DA 1<br />(least significant byte) |
+| RxRate MSB 1 | 33 | 1 | 2 &ndash; 0 | Average PHY data rate in megabits per second from DA 1<br />(most significant byte) |
+| RxSB 1 | 33 | | 3 | Rx Spot Beamforming?<br />`0b0` : No SB<br />`0b1` : SB |
+| RxSignal 1 | 33 | | 5 &ndash; 4 | Rx Signal<br />`0b00` : SISO1<br />`0b01` : SISO2<br />`0b10` : MIMO<br />`0b11` : SISO_ONLY |
+| RxSpec 1 | 33 | | 7 &ndash; 6 | Rx Specification<br />`0b00` : HPAV 1.1<br />`0b01` : HPAV 2.0<br />`0b10` : IEEE 1901<br />`0b11` : IEEE 1901 |
 | ... |
 
 ### Sample Packet Capture of Confirm Message
