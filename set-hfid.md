@@ -1,8 +1,5 @@
 The `set-hfid` command sets the user-set Human Friendly Identifier (HFID).
 
-## Ethertype
-The `set-hfid` command uses Ethertype `16#8912#` (`0x8912`).
-
 ## Request Message
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
