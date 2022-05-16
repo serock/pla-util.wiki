@@ -3,7 +3,7 @@ The `discover` command returns a list of power line adapters.
 ## Request Message
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| ODA | 0 &ndash; 5 | 6 | Original Destination Address (`ff:ff:ff:ff:ff:ff`) |
+| ODA | 0 &ndash; 5 | 6 | Original Destination Address (typically, `ff:ff:ff:ff:ff:ff`) |
 | OSA | 6 &ndash; 11 | 6 | Original Source Address |
 | MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
 | MMV | 14 | 1 | Management Message Version (`0x01`) |
