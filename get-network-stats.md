@@ -68,12 +68,12 @@ Data (46 bytes)
 | DA | 0 &ndash; 5 | 6 | | Destination MAC Address of STA |
 | TxRate | 6 | 1 | | Average PHY data rate in megabits per second to DA (least significant bits) |
 | TxRate | 7 | 3 bits | 2 &ndash; 0 | Average PHY data rate in megabits per second to DA (most significant bits) |
-| TxSB | 7 | 1 bit | 3 | Tx Spot Beamforming?<br />`0b0` : No SB<br />`0b1` : SB |
+| TxSB | 7 | 1 bit | 3 | Tx Spot Beamforming<br />`0b0` : No SB<br />`0b1` : SB |
 | TxSignal | 7 | 2 bits | 5 &ndash; 4 | Tx Signal<br />`0b00` : SISO1<br />`0b01` : SISO2<br />`0b10` : MIMO<br />`0b11` : SISO_ONLY |
 | TxSpec | 7 | 2 bits | 7 &ndash; 6 | Tx Specification<br />`0b00` : HPAV 1.1<br />`0b01` : HPAV 2.0<br />`0b10` : IEEE 1901<br />`0b11` : IEEE 1901 |
 | RxRate | 8 | 1 | | Average PHY data rate in megabits per second from DA (least significant bits) |
 | RxRate | 9 | 3 bits | 2 &ndash; 0 | Average PHY data rate in megabits per second from DA (most significant bits) |
-| RxSB | 9 | 1 bit | 3 | Rx Spot Beamforming?<br />`0b0` : No SB<br />`0b1` : SB |
+| RxSB | 9 | 1 bit | 3 | Rx Spot Beamforming<br />`0b0` : No SB<br />`0b1` : SB |
 | RxSignal | 9 | 2 bits | 5 &ndash; 4 | Rx Signal<br />`0b00` : SISO1<br />`0b01` : SISO2<br />`0b10` : MIMO<br />`0b11` : SISO_ONLY |
 | RxSpec | 9 | 2 bits | 7 &ndash; 6 | Rx Specification<br />`0b00` : HPAV 1.1<br />`0b01` : HPAV 2.0<br />`0b10` : IEEE 1901<br />`0b11` : IEEE 1901 |
 
