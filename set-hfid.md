@@ -3,7 +3,9 @@ The `set-hfid` command sets the user-set Human Friendly Identifier (HFID).
 ## Sample Usage
 ```
 $ pla-util set-hfid small-bedroom
+User HFID set
 $ pla-util --pla c4:12:f5:03:04:06 set-hfid computer-room
+User HFID set
 ```
 
 ## Request Message
