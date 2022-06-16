@@ -1,8 +1,24 @@
 The `get-network-info` command retrieves information about HomePlug AV networks from an adapter.
-The command accepts one argument:
+The command accepts an optional argument:
 
-* `member` - return information about only those networks that the adapter joined
-* `any` - return information about all visible networks
+* `member` (default) &ndash; return information about only those networks that the adapter joined
+* `any` &ndash; return information about all visible networks
+
+## Sample Usage
+```
+$ pla-util get-network-info
+Number of networks: 1
+Network 1:
+  NID:                             136b6695e6f2b0 (SL-HS)
+  SNID:                            7
+  TEI:                             22
+  CCo MAC Address:                 c4:12:f5:03:04:06
+  Backup CCo MAC Address:          00:00:00:00:00:00
+  Number of Coordinating Networks: 0
+  Station Role:                    STA
+  Network Kind:                    IN_HOME_NETWORK
+  Status:                          JOINED
+```
 
 ## Request Message
 | Field | Octet Number | Field Size (Octets) | Definition |
