@@ -1,5 +1,13 @@
 The `reset` command resets a power line adapter's settings to its factory defaults.
 
+## Sample Usage
+```
+$ pla-util reset
+Device was reset to factory defaults
+$ pla-util --pla c4:12:f5:03:04:06 reset
+Device was reset to factory defaults
+```
+
 ## Request Message
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
