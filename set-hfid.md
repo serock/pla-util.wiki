@@ -1,5 +1,11 @@
 The `set-hfid` command sets the user-set Human Friendly Identifier (HFID).
 
+## Sample Usage
+```
+$ pla-util set-hfid small-bedroom
+$ pla-util --pla c4:12:f5:03:04:06 set-hfid computer-room
+```
+
 ## Request Message
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
