@@ -1,5 +1,12 @@
 The `discover` command returns a list of power line adapters.
 
+## Sample Usage
+```
+$ pla-util discover
+c4:12:f5:03:04:05 via MII1 interface, HFID: small-bedroom
+c4:12:f5:03:04:06 via PLC interface, HFID: computer-room
+```
+
 ## Request Message
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
