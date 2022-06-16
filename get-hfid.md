@@ -1,8 +1,19 @@
 The `get-hfid` command retrieves a Human Friendly Identifier (HFID) from a power line adapter.
-The command accepts one argument:
+The command accepts an optional argument:
 
-* `manufacturer` - return the manufacturer-set HFID
-* `user` - return the user-set HFID
+* `manufacturer` &ndash; return the manufacturer-set HFID
+* `user` (default) &ndash; return the user-set HFID
+
+## Sample Usage
+```
+$ pla-util get-hfid
+small-bedroom
+$ pla-util --pla c4:12:f5:03:04:06 get-hfid
+computer-room
+$ pla-util get-hfid manufacturer
+DHP700AVA1_FW101b01_FWDate_12_Mar_2015_CS_31810417
+
+```
 
 ## Request Message
 | Field | Octet Number | Field Size (Octets) | Definition |
