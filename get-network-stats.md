@@ -1,5 +1,15 @@
 The `get-network-stats` command retrieves average PHY data rates between power line adapters.
 
+## Sample Usage
+```
+$ pla-util get-network-stats
+Number of stations: 1
+Station 1:
+  Destination Address (DA):  c4:12:f5:03:04:06
+  Avg PHY Data Rate to DA:   404 Mbps
+  Avg PHY Data Rate from DA: 338 Mbps
+```
+
 ## Request Message
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
