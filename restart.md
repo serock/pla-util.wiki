@@ -1,5 +1,13 @@
 The `restart` command restarts a power line adapter.
 
+## Sample Usage
+```
+$ pla-util restart
+Device was restarted
+$ pla-util --pla c4:12:f5:03:04:06 restart
+Device was restarted
+```
+
 ## Request Message
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
