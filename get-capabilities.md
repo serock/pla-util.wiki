@@ -1,0 +1,111 @@
+The `get-capabilities` command retrieves capabilities of a power line adapter.
+
+## Sample Usage
+```
+$ pla-util get-capabilities
+AV Version:             2.0
+MAC Address:            c4:12:f5:03:04:05
+OUI:                    001f84
+Backup CCo:             CAPABLE
+Proxy:                  NOT_CAPABLE
+Implementation Version: 1
+```
+
+## Request Message<sup>[1]</sup>
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| ODA | 0 &ndash; 5 | 6 | Original Destination Address |
+| OSA | 6 &ndash; 11 | 6 | Original Source Address |
+| MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x88e1`) |
+| MMV | 14 | 1 | Management Message Version (`0x01`) |
+| MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0x6034`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| MME PAD | 19 &ndash; 59 | 41 | MME padding (`0x00` &hellip; `0x00`) |
+
+### Sample Packet Capture of Request Message
+```
+No.     Time           Source                Destination           Protocol    Length Info
+      1 0.503621980    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     HomePlug AV 60     CM_STA_CAP.REQ
+
+Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
+Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
+    Destination: c4:12:f5:03:04:05
+    Source: 4c:ed:fb:00:01:02
+    Type: Homeplug AV (0x88e1)
+HomePlug AV protocol
+    MAC Management Header
+        .... ...1 = Version: 1.1 (1)
+        Type: CM_STA_CAP.REQ (0x6034)
+        Fragmentation Info: 0x0000
+            0000 .... = Fragment count: 0
+            .... 0000 = Fragment index: 0
+            Fragment Sequence number: 0
+
+0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 88 e1 01 34   ......L. .......4
+0010  60 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   `....... ........
+0020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
+0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
+```
+
+## Confirm Message<sup>[1]</sup>
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| ODA | 0 &ndash; 5 | 6 | Original Destination Address |
+| OSA | 6 &ndash; 11 | 6 | Original Source Address |
+| MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x88e1`) |
+| MMV | 14 | 1 | Management Message Version (`0x01`) |
+| MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0x6035`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| MME | 19 &ndash; 43 | 25 | Management Message Entry |
+| MME PAD | 44 &ndash; 59 | 16 | MME padding (`0x00` &hellip; `0x00`) |
+
+### MME Details<sup>[2]</sup>
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| AVVersion | 19 | 1 | HomePlug AV Version |
+| MACAddr | 20 &ndash; 25 | 6 | MAC Address |
+| OUI | 26 &ndash; 28 | 3 | Organizationally Unique Identifier |
+| AutoConnect | 29 | 1 | Auto Connect Capability |
+| Smoothing | 30 | 1 | Smoothing Capability |
+| CCoCapability | 31 | 1 | CCo Capability |
+| Proxy Capable | 32 | 1 | Proxy Capability |
+| BackupCCo | 33 | 1 | Backup CCo-capable |
+| SoftHandOver | 34 | 1 | Soft Hand Over Support |
+| TwoSymFC | 35 | 1 | Two Symbol Frame Control |
+| MaxFL\_AV | 36 &ndash; 37 | 2 | Maximum Value of FL\_AV that the station is capable of supporting in multiples of 1.28 &micro;sec. |
+| HomePlug1.1Cap | 38 | 1 | Ability to Support Enhanced Coexistence with HomePlug 1.1 |
+| HomePlug1.0Interop | 39 | 1 | HomePlug 1.0.1 Interoperability |
+| RegulatoryCap | 40 | 1 | Capability of Operating in Various Regulatory Domains |
+| Bidirectional Bursting | 41 | 1 | Bidirectional Bursting Capability |
+| ImplementationVer | 42 &ndash; 43 | 2 | Implementation Version |
+
+### Sample Packet Capture of Confirm Message
+```
+No.     Time           Source                Destination           Protocol    Length Info
+      2 0.503880037    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     HomePlug AV 60     CM_STA_CAP.CNF
+
+Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
+Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
+    Destination: 4c:ed:fb:00:01:02
+    Source: c4:12:f5:03:04:05
+    Type: Homeplug AV (0x88e1)
+HomePlug AV protocol
+    MAC Management Header
+        .... ...1 = Version: 1.1 (1)
+        Type: CM_STA_CAP.CNF (0x6035)
+        Fragmentation Info: 0x0000
+            0000 .... = Fragment count: 0
+            .... 0000 = Fragment index: 0
+            Fragment Sequence number: 0
+
+0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 88 e1 01 35   L....... .......5
+0010  60 00 00 01 c4 12 f5 03  04 05 00 1f 84 00 00 01   `....... ........
+0020  00 01 00 00 a2 07 01 00  00 01 01 00 00 00 00 00   ........ ........
+0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
+```
+
+---
+
+<sup>[1]</sup> (2014). *HomePlug AV Specification Version 2.1*. (pp. 647&ndash;650, 661). Retrieved from <https://docbox.etsi.org/Reference/homeplug_av21/homeplug_av21_specification_final_public.pdf>.
+
+<sup>[2]</sup> (2014). *HomePlug AV Specification Version 2.1*. (pp. 774&ndash;777).
