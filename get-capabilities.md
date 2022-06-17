@@ -72,7 +72,7 @@ HomePlug AV protocol
 | BackupCCo | 33 | 1 | Backup CCo-capable<br />`0x00` : Not supported<br />`0x01` : Supported |
 | SoftHandOver | 34 | 1 | Soft Hand Over Support<br />`0x00` : Not supported<br />`0x01` : Supported |
 | TwoSymFC | 35 | 1 | Two Symbol Frame Control |
-| MaxFL\_AV | 36 &ndash; 37 | 2 | Maximum Value of FL\_AV that the station is capable of supporting in multiples of 1.28 &micro;sec.<br />`0x00` : 0 &micro;sec<br />`0x01` : 1.28 &micro;sec, and so on |
+| MaxFL\_AV | 36 &ndash; 37 | 2 | Maximum Value of FL\_AV that the station is capable of supporting in multiples of 1.28 &micro;sec.<br />`0x00` : 0 &micro;sec<br />`0x01` : 1.28 &micro;sec<br />`0x02` : 2.56 &micro;sec<br />&vellip; |
 | HomePlug1.1Cap | 38 | 1 | Ability to Support Enhanced Coexistence with HomePlug 1.1<br />`0x00` : Not capable<br />`0x01` : Capable |
 | HomePlug1.0Interop | 39 | 1 | HomePlug 1.0.1 Interoperability<br />`0x00` : Not capable<br />`0x01` : Capable |
 | RegulatoryCap | 40 | 1 | Capability of Operating in Various Regulatory Domains<br />`0x00` : North America only |
