@@ -11,7 +11,7 @@ Proxy:                  NOT_CAPABLE
 Implementation Version: 1
 ```
 
-## Request Message<sup>[1]</sup>
+## Request Message <sup>[1]</sup>
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | ODA | 0 &ndash; 5 | 6 | Original Destination Address |
@@ -47,7 +47,7 @@ HomePlug AV protocol
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
 
-## Confirm Message<sup>[1]</sup>
+## Confirm Message <sup>[1]</sup>
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | ODA | 0 &ndash; 5 | 6 | Original Destination Address |
@@ -59,24 +59,24 @@ HomePlug AV protocol
 | MME | 19 &ndash; 43 | 25 | Management Message Entry |
 | MME PAD | 44 &ndash; 59 | 16 | MME padding (`0x00` &hellip; `0x00`) |
 
-### MME Details<sup>[2]</sup>
+### MME Details <sup>[2]</sup>
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| AVVersion | 19 | 1 | HomePlug AV Version |
+| AVVersion | 19 | 1 | HomePlug AV Version<br />`0x00` : HomePlug AV 1.1<br />`0x01` : HomePlug AV 2.0 |
 | MACAddr | 20 &ndash; 25 | 6 | MAC Address |
-| OUI | 26 &ndash; 28 | 3 | Organizationally Unique Identifier |
-| AutoConnect | 29 | 1 | Auto Connect Capability |
-| Smoothing | 30 | 1 | Smoothing Capability |
+| OUI | 26 &ndash; 28 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
+| AutoConnect | 29 | 1 | Auto Connect Capability<br />`0x00` : Not supported<br />`0x01` : Supported |
+| Smoothing | 30 | 1 | Smoothing Capability<br />`0x00` : Not supported<br />`0x01` : Supported |
 | CCoCapability | 31 | 1 | CCo Capability |
-| Proxy Capable | 32 | 1 | Proxy Capability |
-| BackupCCo | 33 | 1 | Backup CCo-capable |
-| SoftHandOver | 34 | 1 | Soft Hand Over Support |
+| Proxy Capable | 32 | 1 | Proxy Capability<br />`0x00` : Not capable of being a Proxy Coordinator<br />`0x01` : Capable of being a Proxy Coordinator |
+| BackupCCo | 33 | 1 | Backup CCo-capable<br />`0x00` : Not supported<br />`0x01` : Supported |
+| SoftHandOver | 34 | 1 | Soft Hand Over Support<br />`0x00` : Not supported<br />`0x01` : Supported |
 | TwoSymFC | 35 | 1 | Two Symbol Frame Control |
-| MaxFL\_AV | 36 &ndash; 37 | 2 | Maximum Value of FL\_AV that the station is capable of supporting in multiples of 1.28 &micro;sec. |
-| HomePlug1.1Cap | 38 | 1 | Ability to Support Enhanced Coexistence with HomePlug 1.1 |
-| HomePlug1.0Interop | 39 | 1 | HomePlug 1.0.1 Interoperability |
-| RegulatoryCap | 40 | 1 | Capability of Operating in Various Regulatory Domains |
-| Bidirectional Bursting | 41 | 1 | Bidirectional Bursting Capability |
+| MaxFL\_AV | 36 &ndash; 37 | 2 | Maximum Value of FL\_AV that the station is capable of supporting in multiples of 1.28 &micro;sec.<br />`0x00` : 0 &micro;sec<br />`0x01` : 1.28 &micro;sec, and so on |
+| HomePlug1.1Cap | 38 | 1 | Ability to Support Enhanced Coexistence with HomePlug 1.1<br />`0x00` : Not capable<br />`0x01` : Capable |
+| HomePlug1.0Interop | 39 | 1 | HomePlug 1.0.1 Interoperability<br />`0x00` : Not capable<br />`0x01` : Capable |
+| RegulatoryCap | 40 | 1 | Capability of Operating in Various Regulatory Domains<br />`0x00` : North America only |
+| Bidirectional Bursting | 41 | 1 | Bidirectional Bursting Capability<br />`0x00` : Not supported<br />`0x01` : Supports bursts ending with SACK<br />`0x02` : Supports bursts ending with SACK or Reverse SOF |
 | ImplementationVer | 42 &ndash; 43 | 2 | Implementation Version |
 
 ### Sample Packet Capture of Confirm Message
