@@ -67,8 +67,8 @@ Data (46 bytes)
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
 | Unknown | 22 | 1 | Unknown (`0x02`) |
-| Unknown | 23 | 1 | Unknown (`0x01`) |
-| Length | 24 &ndash; 25 | 2 | Network Membership Key Length (`0x0010`) |
+| ElementSize | 23 | 1 | Number of octets per element (`0x01`) |
+| Length | 24 &ndash; 25 | 2 | Number of elements in Network Membership Key (`0x0010`) |
 | NMK | 26 &ndash; 41 | 16 | Network Membership Key |
 
 ### Sample Packet Capture of Confirm Message
