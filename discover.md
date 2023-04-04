@@ -22,23 +22,28 @@ c4:12:f5:03:04:06 via PLC interface, HFID: computer-room
 ### MME Details
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x01`) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number |
 | Sig | 23 &ndash; 38 | 16 | Gigle Signature<br />(`0xa3 0x97 0xa2 0x55 0x53 0xbe 0xf1 0xfc 0xf9 0x79 0x6b 0x52 0x14 0x13 0xe9 0xe2`) |
 
 ### Sample Packet Capture of Request Message
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      1 0.000000000    4c:ed:fb:00:01:02     ff:ff:ff:ff:ff:ff     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      1 0.000000000    4c:ed:fb:00:01:02     ff:ff:ff:ff:ff:ff     MEDIAXTREAM   60     Ethernet II
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: ff:ff:ff:ff:ff:ff
     Destination: ff:ff:ff:ff:ff:ff
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 0170a00000001f8401a397a25553bef1fcf9796b521413e9e20000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 1
+    Management Message Type: Discover List Request (DISCOVER_LIST.REQ) (0xa070)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 1
+        Signature: a3 97 a2 55 53 be f1 fc f9 79 6b 52 14 13 e9 e2
 
 0000  ff ff ff ff ff ff 4c ed  fb 00 01 02 89 12 01 70   ......L. .......p
 0010  a0 00 00 00 1f 84 01 a3  97 a2 55 53 be f1 fc f9   ........ ..US....
@@ -65,25 +70,32 @@ One confirm is returned from each adapter, unless the adapter is
 ### MME Details
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x01`) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
 | Interface | 23 | 1 | `0x00` : MII0<br />`0x01` : MII1<br />`0x02` : PLC<br />`0x03` : PLC<br />`0x04` : SDR | 
 | Len | 24 | 1 | Length of HFID |
 | User-set HFID | &ndash; | 0 &ndash; 64 | User-set Human Friendly Identifier |
 
 ### Sample Packet Captures of Confirm Messages
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Ethernet II
 
 Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 0271a00000001f8401010d736d616c6c2d626564726f6f6d000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Discover List Confirmation (DISCOVER_LIST.CNF) (0xa071)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 1
+        Interface: MII1 (0x01)
+        Human-Friendly Identifier Length: 13
+        Human-Friendly Identifier: small-bedroom
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 71   L....... .......q
 0010  a0 00 00 00 1f 84 01 01  0d 73 6d 61 6c 6c 2d 62   ........ .small-b
@@ -92,17 +104,24 @@ Data (46 bytes)
 ```
 
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      3 0.003109117    c4:12:f5:03:04:06     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      3 0.003109117    c4:12:f5:03:04:06     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Ethernet II
 
 Frame 3: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:06, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:06
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 0271a00000001f8401020d636f6d70757465562d726f6f6d000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Discover List Confirmation (DISCOVER_LIST.CNF) (0xa071)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 1
+        Interface: PLC (0x02)
+        Human-Friendly Identifier Length: 13
+        Human-Friendly Identifier: computer-room
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 06 89 12 02 71   L....... .......q
 0010  a0 00 00 00 1f 84 01 02  0d 63 6f 6d 70 75 74 65   ........ .compute
