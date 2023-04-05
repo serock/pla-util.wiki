@@ -29,7 +29,7 @@ c4:12:f5:03:04:06 via PLC interface, HFID: computer-room
 ### Sample Packet Capture of Request Message
 ```
 No.     Time           Source                Destination           Protocol      Length Info
-      1 0.000000000    4c:ed:fb:00:01:02     ff:ff:ff:ff:ff:ff     MEDIAXTREAM   60     Ethernet II
+      1 0.000000000    4c:ed:fb:00:01:02     ff:ff:ff:ff:ff:ff     MEDIAXTREAM   60     Discover List request
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: ff:ff:ff:ff:ff:ff
@@ -38,7 +38,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: ff:ff:ff:ff:ff:ff
     Type: Unknown (0x8912)
 Mediaxtream Protocol
     Management Message Version: 1
-    Management Message Type: Discover List Request (DISCOVER_LIST.REQ) (0xa070)
+    Management Message Type: Discover List request (0xa070)
     Fragmentation Management Information: 0x0000
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
@@ -79,7 +79,7 @@ One confirm is returned from each adapter, unless the adapter is
 ### Sample Packet Captures of Confirm Messages
 ```
 No.     Time           Source                Destination           Protocol      Length Info
-      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Ethernet II
+      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Discover List confirmation
 
 Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
@@ -88,7 +88,7 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
 Mediaxtream Protocol
     Management Message Version: 2
-    Management Message Type: Discover List Confirmation (DISCOVER_LIST.CNF) (0xa071)
+    Management Message Type: Discover List confirmation (0xa071)
     Fragmentation Management Information: 0x0000
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
@@ -105,7 +105,7 @@ Mediaxtream Protocol
 
 ```
 No.     Time           Source                Destination           Protocol      Length Info
-      3 0.003109117    c4:12:f5:03:04:06     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Ethernet II
+      3 0.003109117    c4:12:f5:03:04:06     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Discover List confirmation
 
 Frame 3: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:06, Dst: 4c:ed:fb:00:01:02
@@ -114,7 +114,7 @@ Ethernet II, Src: c4:12:f5:03:04:06, Dst: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
 Mediaxtream Protocol
     Management Message Version: 2
-    Management Message Type: Discover List Confirmation (DISCOVER_LIST.CNF) (0xa071)
+    Management Message Type: Discover List confirmation (0xa071)
     Fragmentation Management Information: 0x0000
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
