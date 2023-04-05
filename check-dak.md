@@ -27,44 +27,49 @@ Device Access Key matches
 ### MME Details for Request Message 1
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x02`) |
-| Unknown | 23 | 1 | Unknown (`0x09`) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number |
+| Parameter | 23 | 1 | `0x09` : DAK part 1 of 4 |
 
 ### MME Details for Request Message 2
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x03`) |
-| Unknown | 23 | 1 | Unknown (`0x0a`) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number |
+| Parameter | 23 | 1 | `0x0a` : DAK part 2 of 4 |
 
 ### MME Details for Request Message 3
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x04`) |
-| Unknown | 23 | 1 | Unknown (`0x0b`) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number |
+| Parameter | 23 | 1 | `0x0b` : DAK part 3 of 4 |
 
 ### MME Details for Request Message 4
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x05`) |
-| Unknown | 23 | 1 | Unknown (`0x0c`) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number |
+| Parameter | 23 | 1 | `0x0c` : DAK part 4 of 4 |
 
 ### Sample Packet Capture of Request Message 1
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      1 0.504556732    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      1 0.504556732    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Get Parameter request
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 025ca00000001f8402090000000000000000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Get Parameter request (0xa05c)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 2
+        Parameter: Manufacturer DAK part 1 of 4 (0x09)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 02 09  00 00 00 00 00 00 00 00   ........ ........
@@ -74,17 +79,22 @@ Data (46 bytes)
 
 ### Sample Packet Capture of Request Message 2
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      3 0.505032154    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      3 0.505032154    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Get Parameter request
 
 Frame 3: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 025ca00000001f84030a0000000000000000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Get Parameter request (0xa05c)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 3
+        Parameter: Manufacturer DAK part 2 of 4 (0x0a)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 03 0a  00 00 00 00 00 00 00 00   ........ ........
@@ -94,17 +104,22 @@ Data (46 bytes)
 
 ### Sample Packet Capture of Request Message 3
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      5 0.505487599    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      5 0.505487599    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Get Parameter request
 
 Frame 5: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 025ca00000001f84040b0000000000000000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Get Parameter request (0xa05c)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 4
+        Parameter: Manufacturer DAK part 3 of 4 (0x0b)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 04 0b  00 00 00 00 00 00 00 00   ........ ........
@@ -114,17 +129,22 @@ Data (46 bytes)
 
 ### Sample Packet Capture of Request Message 4
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      7 0.505946797    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      7 0.505946797    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Get Parameter request
 
 Frame 7: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 025ca00000001f84050c0000000000000000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Get Parameter request (0xa05c)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 5
+        Parameter: Manufacturer DAK part 4 of 4 (0x0c)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 05 0c  00 00 00 00 00 00 00 00   ........ ........
@@ -147,52 +167,59 @@ Data (46 bytes)
 ### MME Details for Confirm Message 1
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x02`) |
-| ElementSize | 23 | 1 | Number of octets per element (`0x04`) |
-| Length | 24 &ndash; 25 | 2 | Number of elements in Partial Device Access Key (`0x0001`) |
-| PartialDAK | 26 &ndash; 29 | 4 | Partial DAK |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
+| DAK Part Size | 23 | 1 | Number of octets per Device Access Key part (`4`) |
+| Len | 24 &ndash; 25 | 2 | Number of Device Access Key parts (`1`) |
+| DAK Part 1 | 26 &ndash; 29 | 4 | DAK part 1 of 4 |
 
 ### MME Details for Confirm Message 2
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x03`) |
-| ElementSize | 23 | 1 | Number of octets per element (`0x04`) |
-| Length | 24 &ndash; 25 | 2 | Number of elements in Partial Device Access Key (`0x0001`) |
-| PartialDAK | 26 &ndash; 29 | 4 | Partial DAK |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
+| DAK Part Size | 23 | 1 | Number of octets per Device Access Key part (`4`) |
+| Len | 24 &ndash; 25 | 2 | Number of Device Access Key parts (`1`) |
+| DAK Part 2 | 26 &ndash; 29 | 4 | DAK part 2 of 4 |
 
 ### MME Details for Confirm Message 3
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x04`) |
-| ElementSize | 23 | 1 | Number of octets per element (`0x04`) |
-| Length | 24 &ndash; 25 | 2 | Number of elements in Partial Device Access Key (`0x0001`) |
-| PartialDAK | 26 &ndash; 29 | 4 | Partial DAK |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
+| DAK Part Size | 23 | 1 | Number of octets per Device Access Key part (`4`) |
+| Len | 24 &ndash; 25 | 2 | Number of Device Access Key parts (`1`) |
+| DAK Part 3 | 26 &ndash; 29 | 4 | DAK part 3 of 4 |
 
 ### MME Details for Confirm Message 4
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x05`) |
-| ElementSize | 23 | 1 | Number of octets per element (`0x04`) |
-| Length | 24 &ndash; 25 | 2 | Number of elements in Partial Device Access Key (`0x0001`) |
-| PartialDAK | 26 &ndash; 29 | 4 | Partial DAK |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
+| DAK Part Size | 23 | 1 | Number of octets per Device Access Key part (`4`) |
+| Len | 24 &ndash; 25 | 2 | Number of Device Access Key parts (`1`) |
+| DAK Part 4 | 26 &ndash; 29 | 4 | DAK part 4 of 4 |
 
 ### Sample Packet Capture of Confirm Message 1
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      2 0.504941921    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      2 0.504941921    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Get Parameter confirmation
 
 Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 025da00000001f8402040100df001de60000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Get Parameter confirmation (0xa05d)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 2
+        Octets per Element: 4
+        Number of Elements: 1
+        Parameter Value: 0xe61d00df
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 02 04  01 00 df 00 1d e6 00 00   ........ ........
@@ -202,17 +229,24 @@ Data (46 bytes)
 
 ### Sample Packet Capture of Confirm Message 2
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      4 0.505399469    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      4 0.505399469    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Get Parameter confirmation
 
 Frame 4: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 025da00000001f84030401003ffaa7bc0000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Get Parameter confirmation (0xa05d)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 3
+        Octets per Element: 4
+        Number of Elements: 1
+        Parameter Value: 0xbca7fa3f
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 03 04  01 00 3f fa a7 bc 00 00   ........ ..?.....
@@ -222,17 +256,24 @@ Data (46 bytes)
 
 ### Sample Packet Capture of Confirm Message 3
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      6 0.505857166    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      6 0.505857166    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Get Parameter confirmation
 
 Frame 6: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 025da00000001f8404040100e972843a0000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Get Parameter confirmation (0xa05d)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 4
+        Octets per Element: 4
+        Number of Elements: 1
+        Parameter Value: 0x3a8472e9
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 04 04  01 00 e9 72 84 3a 00 00   ........ ...r.:..
@@ -242,17 +283,24 @@ Data (46 bytes)
 
 ### Sample Packet Capture of Confirm Message 4
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      8 0.506313587    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      8 0.506313587    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Get Parameter confirmation
 
 Frame 8: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 025da00000001f84050401008849d98b0000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Get Parameter confirmation (0xa05d)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 5
+        Octets per Element: 4
+        Number of Elements: 1
+        Parameter Value: 0x8bd94988
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 05 04  01 00 88 49 d9 8b 00 00   ........ ...I....
