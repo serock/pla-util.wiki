@@ -29,28 +29,28 @@ Device Access Key matches
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Parameter | 23 | 1 | `0x09` : DAK part 1 of 4 |
+| Parameter | 23 | 1 | DAK part 1 of 4 (`0x09`) |
 
 ### MME Details for Request Message 2
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Parameter | 23 | 1 | `0x0a` : DAK part 2 of 4 |
+| Parameter | 23 | 1 | DAK part 2 of 4 (`0x0a`) |
 
 ### MME Details for Request Message 3
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Parameter | 23 | 1 | `0x0b` : DAK part 3 of 4 |
+| Parameter | 23 | 1 | DAK part 3 of 4 (`0x0b`) |
 
 ### MME Details for Request Message 4
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Parameter | 23 | 1 | `0x0c` : DAK part 4 of 4 |
+| Parameter | 23 | 1 | DAK part 4 of 4 (`0x0c`) |
 
 ### Sample Packet Capture of Request Message 1
 ```
