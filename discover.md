@@ -36,7 +36,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: ff:ff:ff:ff:ff:ff
     Destination: ff:ff:ff:ff:ff:ff
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (request)
     Management Message Version: 1
     Management Message Type: Discover List request (0xa070)
     Fragmentation Management Information: 0x0000
@@ -86,7 +86,7 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (confirmation)
     Management Message Version: 2
     Management Message Type: Discover List confirmation (0xa071)
     Fragmentation Management Information: 0x0000
@@ -112,7 +112,7 @@ Ethernet II, Src: c4:12:f5:03:04:06, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:06
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (confirmation)
     Management Message Version: 2
     Management Message Type: Discover List confirmation (0xa071)
     Fragmentation Management Information: 0x0000

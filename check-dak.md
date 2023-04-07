@@ -62,7 +62,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (request)
     Management Message Version: 2
     Management Message Type: Get Parameter request (0xa05c)
     Fragmentation Management Information: 0x0000
@@ -87,7 +87,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (request)
     Management Message Version: 2
     Management Message Type: Get Parameter request (0xa05c)
     Fragmentation Management Information: 0x0000
@@ -112,7 +112,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (request)
     Management Message Version: 2
     Management Message Type: Get Parameter request (0xa05c)
     Fragmentation Management Information: 0x0000
@@ -137,7 +137,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (request)
     Management Message Version: 2
     Management Message Type: Get Parameter request (0xa05c)
     Fragmentation Management Information: 0x0000
@@ -169,36 +169,36 @@ Mediaxtream Protocol
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
-| DAK Part Size | 23 | 1 | Number of octets per Device Access Key part (`4`) |
-| Len | 24 &ndash; 25 | 2 | Number of Device Access Key parts (`1`) |
-| DAK Part 1 | 26 &ndash; 29 | 4 | DAK part 1 of 4 |
+| Elem Size | 23 | 1 | Number of octets per element (`4`) |
+| Len | 24 &ndash; 25 | 2 | Number of elements per DAK part (`1`) |
+| DAK Part 1 | 26 &ndash; 29 | 4 | Device Access Key part 1 of 4 |
 
 ### MME Details for Confirm Message 2
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
-| DAK Part Size | 23 | 1 | Number of octets per Device Access Key part (`4`) |
-| Len | 24 &ndash; 25 | 2 | Number of Device Access Key parts (`1`) |
-| DAK Part 2 | 26 &ndash; 29 | 4 | DAK part 2 of 4 |
+| Elem Size | 23 | 1 | Number of octets per element (`4`) |
+| Len | 24 &ndash; 25 | 2 | Number of elements per DAK part (`1`) |
+| DAK Part 2 | 26 &ndash; 29 | 4 | Device Access Key part 2 of 4 |
 
 ### MME Details for Confirm Message 3
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
-| DAK Part Size | 23 | 1 | Number of octets per Device Access Key part (`4`) |
-| Len | 24 &ndash; 25 | 2 | Number of Device Access Key parts (`1`) |
-| DAK Part 3 | 26 &ndash; 29 | 4 | DAK part 3 of 4 |
+| Elem Size | 23 | 1 | Number of octets per element (`4`) |
+| Len | 24 &ndash; 25 | 2 | Number of elements per DAK part (`1`) |
+| DAK Part 3 | 26 &ndash; 29 | 4 | Device Access Key part 3 of 4 |
 
 ### MME Details for Confirm Message 4
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
-| DAK Part Size | 23 | 1 | Number of octets per Device Access Key part (`4`) |
-| Len | 24 &ndash; 25 | 2 | Number of Device Access Key parts (`1`) |
-| DAK Part 4 | 26 &ndash; 29 | 4 | DAK part 4 of 4 |
+| Elem Size | 23 | 1 | Number of octets per element (`4`) |
+| Len | 24 &ndash; 25 | 2 | Number of elements per DAK part (`1`) |
+| DAK Part 4 | 26 &ndash; 29 | 4 | Device Access Key part 4 of 4 |
 
 ### Sample Packet Capture of Confirm Message 1
 ```
@@ -210,16 +210,17 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (confirmation)
     Management Message Version: 2
     Management Message Type: Get Parameter confirmation (0xa05d)
     Fragmentation Management Information: 0x0000
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
-        Octets per Element: 4
-        Number of Elements: 1
-        Parameter Value: 0xe61d00df
+        Parameter: 0xe61d00df
+            Octets per Element: 4
+            Number of Elements: 1
+            Value: 0xe61d00df
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 02 04  01 00 df 00 1d e6 00 00   ........ ........
@@ -237,16 +238,17 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (confirmation)
     Management Message Version: 2
     Management Message Type: Get Parameter confirmation (0xa05d)
     Fragmentation Management Information: 0x0000
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 3
-        Octets per Element: 4
-        Number of Elements: 1
-        Parameter Value: 0xbca7fa3f
+        Parameter: 0xbca7fa3f
+            Octets per Element: 4
+            Number of Elements: 1
+            Value: 0xbca7fa3f
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 03 04  01 00 3f fa a7 bc 00 00   ........ ..?.....
@@ -264,16 +266,17 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (confirmation)
     Management Message Version: 2
     Management Message Type: Get Parameter confirmation (0xa05d)
     Fragmentation Management Information: 0x0000
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 4
-        Octets per Element: 4
-        Number of Elements: 1
-        Parameter Value: 0x3a8472e9
+        Parameter: 0x3a8472e9
+            Octets per Element: 4
+            Number of Elements: 1
+            Value: 0x3a8472e9
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 04 04  01 00 e9 72 84 3a 00 00   ........ ...r.:..
@@ -291,16 +294,17 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (confirmation)
     Management Message Version: 2
     Management Message Type: Get Parameter confirmation (0xa05d)
     Fragmentation Management Information: 0x0000
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 5
-        Octets per Element: 4
-        Number of Elements: 1
-        Parameter Value: 0x8bd94988
+        Parameter: 0x8bd94988
+            Octets per Element: 4
+            Number of Elements: 1
+            Value: 0x8bd94988
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 05 04  01 00 88 49 d9 8b 00 00   ........ ...I....

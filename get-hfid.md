@@ -44,7 +44,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (request)
     Management Message Version: 2
     Management Message Type: Get Parameter request (0xa05c)
     Fragmentation Management Information: 0x0000
@@ -69,7 +69,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (request)
     Management Message Version: 2
     Management Message Type: Get Parameter request (0xa05c)
     Fragmentation Management Information: 0x0000
@@ -100,8 +100,8 @@ Mediaxtream Protocol
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
-| Char Size | 23 | 1 | Number of octets per character (`1`) |
-| Len | 24 &ndash; 25 | 2 | Number of characters in HFID (`64`) |
+| Elem Size | 23 | 1 | Number of octets per element (`1`) |
+| Len | 24 &ndash; 25 | 2 | Number of elements in HFID (`64`) |
 | HFID | 26 &ndash; 89 | 64 | HFID padded with NUL characters |
 
 ### Sample Packet Capture of Confirm Message for Manufacturer-set HFID
@@ -114,16 +114,17 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (confirmation)
     Management Message Version: 2
     Management Message Type: Get Parameter confirmation (0xa05d)
     Fragmentation Management Information: 0x0000
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
-        Octets per Element: 1
-        Number of Elements: 64
-        Parameter Value: DHP700AVA1_FW101b01_FWDate_12_Mar_2015_CS_31810417\n
+        Parameter: DHP700AVA1_FW101b01_FWDate_12_Mar_2015_CS_31810417\n
+            Octets per Element: 1
+            Number of Elements: 64
+            Value: DHP700AVA1_FW101b01_FWDate_12_Mar_2015_CS_31810417\n
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 02 01  40 00 44 48 50 37 30 30   ........ @.DHP700
@@ -143,16 +144,17 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (confirmation)
     Management Message Version: 2
     Management Message Type: Get Parameter confirmation (0xa05d)
     Fragmentation Management Information: 0x0000
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
-        Octets per Element: 1
-        Number of Elements: 64
-        Parameter Value: small-bedroom
+        Parameter: small-bedroom
+            Octets per Element: 1
+            Number of Elements: 64
+            Value: small-bedroom
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 02 01  40 00 73 6d 61 6c 6c 2d   ........ @.small-

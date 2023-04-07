@@ -40,7 +40,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (request)
     Management Message Version: 2
     Management Message Type: Get Parameter request (0xa05c)
     Fragmentation Management Information: 0x0000
@@ -72,8 +72,8 @@ Mediaxtream Protocol
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
-| Octet Size | 23 | 1 | Number of octets per octet (`1`) |
-| Len | 24 &ndash; 25 | 2 | Number of octets in Network Membership Key (`16`) |
+| Elem Size | 23 | 1 | Number of octets per element (`1`) |
+| Len | 24 &ndash; 25 | 2 | Number of elements in NMK (`16`) |
 | NMK | 26 &ndash; 41 | 16 | Network Membership Key |
 
 ### Sample Packet Capture of Confirm Message
@@ -86,16 +86,17 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Mediaxtream Protocol
+Mediaxtream Protocol (confirmation)
     Management Message Version: 2
     Management Message Type: Get Parameter confirmation (0xa05d)
     Fragmentation Management Information: 0x0000
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
-        Octets per Element: 1
-        Number of Elements: 16
-        Parameter Value: 3b 7f d2 8c fe 17 6d 36 bd 52 6d c2 69 f4 6d 00
+        Parameter: 3b 7f d2 8c fe 17 6d 36 bd 52 6d c2 69 f4 6d 00
+            Octets per Element: 1
+            Number of Elements: 16
+            Value: 3b 7f d2 8c fe 17 6d 36 bd 52 6d c2 69 f4 6d 00
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 5d   L....... .......]
 0010  a0 00 00 00 1f 84 02 01  10 00 3b 7f d2 8c fe 17   ........ ..;.....
