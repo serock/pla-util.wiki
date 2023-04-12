@@ -23,26 +23,34 @@ User HFID set
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x02`) |
-| HFID Type | 23 | 1 | `0x25` : User-set |
-| Unknown | 24 | 1 | Unknown (`0x00`) |
-| Unknown | 25 | 1 | Unknown (`0x01`) |
-| Length | 26 &ndash; 27 | 2 | HFID length (`0x0040`) |
+| Seq Num | 22 | 1 | Sequence Number |
+| HFID Type | 23 &ndash; 24 | 2 | `0x0025` : User-set |
+| Elem Size | 25 | 1 | Number of octets per element (`1`) |
+| Len | 26 &ndash; 27 | 2 | Number of elements in HFID (`64`) |
 | HFID | 28 &ndash; 91 | 64 | HFID padded with NUL characters |
 
 ### Sample Packet Capture of Request Message
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      1 0.000000000    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   92     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      1 0.000000000    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   92     Set Parameter request
 
 Frame 1: 92 bytes on wire (736 bits), 92 bytes captured (736 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Data (78 bytes)
-    Data: 0258a00000001f84022500014000636f6d70757465722d726f6f6d000000000000000000…
-    [Length: 78]
+Mediaxtream Protocol (request)
+    Management Message Version: 2
+    Management Message Type: Set Parameter request (0xa058)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 2
+        Parameter Id: User STA HFID (0x0025)
+        Parameter: computer-room
+            Octets per Element: 1
+            Number of Elements: 64
+            Value: computer-room
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 58   ......L. .......X
 0010  a0 00 00 00 1f 84 02 25  00 01 40 00 63 6f 6d 70   .......% ..@.comp
@@ -67,21 +75,25 @@ Data (78 bytes)
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x02`) |
+| Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
 
 ### Sample Packet Capture of Confirm Message
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Set Parameter confirmation
 
 Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 0259a00000001f8402000000000000000000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol (confirmation)
+    Management Message Version: 2
+    Management Message Type: Set Parameter confirmation (0xa059)
+    Fragmentation Management Information: 0x0000
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 2
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 59   L....... .......Y
 0010  a0 00 00 00 1f 84 02 00  00 00 00 00 00 00 00 00   ........ ........

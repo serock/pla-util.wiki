@@ -35,15 +35,15 @@ Network 1:
 ### MME Details
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x01`) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number |
 | Unknown | 23 | 1 | Unknown (`0x00`) |
 | Scope | 24 | 1 | `0x00` : Member networks<br />`0x01` : All networks |
 
 ### Sample Packet Capture of Request Message (Member networks)
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      1 0.563979238    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      1 0.563979238    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Ethernet II
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
@@ -51,19 +51,19 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
 Data (46 bytes)
-    Data: 0228a00000001f8401000000000000000000000000000000000000000000000000000000…
+    Data: 0228a00000001f8402000000000000000000000000000000000000000000000000000000…
     [Length: 46]
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 12 89 12 02 28   ......L. .......(
-0010  a0 00 00 00 1f 84 01 00  00 00 00 00 00 00 00 00   ........ ........
+0010  a0 00 00 00 1f 84 02 00  00 00 00 00 00 00 00 00   ........ ........
 0020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
 
 ### Sample Packet Capture of Request Message (All networks)
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      1 0.563979238    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      1 0.563979238    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Ethernet II
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
@@ -71,11 +71,11 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
 Data (46 bytes)
-    Data: 0228a00000001f8401000100000000000000000000000000000000000000000000000000…
+    Data: 0228a00000001f8402000100000000000000000000000000000000000000000000000000…
     [Length: 46]
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 12 89 12 02 28   ......L. .......(
-0010  a0 00 00 00 1f 84 01 00  01 00 00 00 00 00 00 00   ........ ........
+0010  a0 00 00 00 1f 84 02 00  01 00 00 00 00 00 00 00   ........ ........
 0020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
@@ -95,8 +95,8 @@ Data (46 bytes)
 ### MME Details
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x01`) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
 | NumNWs | 23 | 1 | Number of AVLNs (N) |
 | NWINFO[1] | &ndash; | 19 | Network information of the first AVLN |
 | &vellip; | | | |
@@ -127,8 +127,8 @@ Data (46 bytes)
 
 ### Sample Packet Capture of Confirm Message
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      2 0.564426318    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      2 0.564426318    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Ethernet II
 
 Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
@@ -136,11 +136,11 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
 Data (46 bytes)
-    Data: 0229a00000001f84010177665544332211070a02c412f503040600000000000000000000…
+    Data: 0229a00000001f84020177665544332211070a02c412f503040600000000000000000000…
     [Length: 46]
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 29   L....... .......)
-0010  a0 00 00 00 1f 84 01 01  77 66 55 44 33 22 11 07   ........ wfUD3"..
+0010  a0 00 00 00 1f 84 02 01  77 66 55 44 33 22 11 07   ........ wfUD3"..
 0020  0a 02 c4 12 f5 03 04 06  00 00 00 00 00 00 00 00   ........ ........
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```

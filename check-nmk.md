@@ -28,7 +28,7 @@ Network Membership Key matches
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Parameter | 23 | 1 | User Network Membership Key (`0x24`) |
+| Parameter | 23 &ndash; 24 | 2 | User Network Membership Key (`0x0024`) |
 
 ### Sample Packet Capture of Request Message
 ```
@@ -47,7 +47,7 @@ Mediaxtream Protocol (request)
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
-        Parameter: User NMK (0x24)
+        Parameter: User NMK (0x0024)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 02 24  00 00 00 00 00 00 00 00   .......$ ........

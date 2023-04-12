@@ -29,28 +29,28 @@ Device Access Key matches
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Parameter | 23 | 1 | DAK part 1 of 4 (`0x09`) |
+| Parameter | 23 &ndash; 24 | 2 | DAK part 1 of 4 (`0x0009`) |
 
 ### MME Details for Request Message 2
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Parameter | 23 | 1 | DAK part 2 of 4 (`0x0a`) |
+| Parameter | 23 &ndash; 24 | 2 | DAK part 2 of 4 (`0x000a`) |
 
 ### MME Details for Request Message 3
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Parameter | 23 | 1 | DAK part 3 of 4 (`0x0b`) |
+| Parameter | 23 &ndash; 24 | 2 | DAK part 3 of 4 (`0x000b`) |
 
 ### MME Details for Request Message 4
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Parameter | 23 | 1 | DAK part 4 of 4 (`0x0c`) |
+| Parameter | 23 &ndash; 24 | 2 | DAK part 4 of 4 (`0x000c`) |
 
 ### Sample Packet Capture of Request Message 1
 ```
@@ -69,7 +69,7 @@ Mediaxtream Protocol (request)
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
-        Parameter: Manufacturer DAK part 1 of 4 (0x09)
+        Parameter: Manufacturer DAK part 1 of 4 (0x0009)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 02 09  00 00 00 00 00 00 00 00   ........ ........
@@ -94,7 +94,7 @@ Mediaxtream Protocol (request)
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 3
-        Parameter: Manufacturer DAK part 2 of 4 (0x0a)
+        Parameter: Manufacturer DAK part 2 of 4 (0x000a)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 03 0a  00 00 00 00 00 00 00 00   ........ ........
@@ -119,7 +119,7 @@ Mediaxtream Protocol (request)
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 4
-        Parameter: Manufacturer DAK part 3 of 4 (0x0b)
+        Parameter: Manufacturer DAK part 3 of 4 (0x000b)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 04 0b  00 00 00 00 00 00 00 00   ........ ........
@@ -144,7 +144,7 @@ Mediaxtream Protocol (request)
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 5
-        Parameter: Manufacturer DAK part 4 of 4 (0x0c)
+        Parameter: Manufacturer DAK part 4 of 4 (0x000c)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 05 0c  00 00 00 00 00 00 00 00   ........ ........

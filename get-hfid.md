@@ -32,7 +32,7 @@ DHP700AVA1_FW101b01_FWDate_12_Mar_2015_CS_31810417
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Parameter | 23 | 1 | `0x1b` : Manufacturer-set HFID<br />`0x25` : User-set HFID |
+| Parameter | 23 &ndash; 24 | 2 | `0x001b` : Manufacturer-set HFID<br />`0x0025` : User-set HFID |
 
 ### Sample Packet Capture of Request Message for Manufacturer-set HFID
 ```
@@ -51,7 +51,7 @@ Mediaxtream Protocol (request)
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
-        Parameter: Manufacturer STA HFID (0x1b)
+        Parameter: Manufacturer STA HFID (0x001b)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 02 1b  00 00 00 00 00 00 00 00   ........ ........
@@ -76,7 +76,7 @@ Mediaxtream Protocol (request)
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
-        Parameter: User STA HFID (0x25)
+        Parameter: User STA HFID (0x0025)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 5c   ......L. .......\
 0010  a0 00 00 00 1f 84 02 25  00 00 00 00 00 00 00 00   .......% ........

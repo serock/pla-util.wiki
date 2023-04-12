@@ -25,15 +25,15 @@ Station 1:
 ### MME Details
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x01`) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number |
 | Unknown | 23 | 1 | Unknown (`0x00`) |
 | NID | 24 &ndash; 30 | 7 | `0x036b6695e6f2b0` : Default NID of `HomePlugAV` network password and Simple Connect security level |
 
 ### Sample Packet Capture of Request Message
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      1 0.295963352    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      1 0.295963352    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Ethernet II
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
@@ -41,11 +41,11 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
 Data (46 bytes)
-    Data: 022ca00000001f840100b0f2e695666b0300000000000000000000000000000000000000…
+    Data: 022ca00000001f840200b0f2e695666b0300000000000000000000000000000000000000…
     [Length: 46]
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 12 89 12 02 2c   ......L. .......,
-0010  a0 00 00 00 1f 84 01 00  b0 f2 e6 95 66 6b 03 00   ........ ....fk..
+0010  a0 00 00 00 1f 84 02 00  b0 f2 e6 95 66 6b 03 00   ........ ....fk..
 0020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
@@ -65,8 +65,8 @@ Data (46 bytes)
 ### MME Details
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
-| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`001f84` &ndash; Gigle Semiconductor) |
-| Unknown | 22 | 1 | Unknown (`0x01`) |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number (matches request sequence number) |
 | NumSTAs | 23 | 1 | Number of other STAs (N) |
 | NWSTAT[1] | &ndash; | 10 | Network statistics of the first STA |
 | &vellip; | | | |
@@ -89,8 +89,8 @@ Data (46 bytes)
 
 ### Sample Packet Capture of Confirm Message
 ```
-No.     Time           Source                Destination           Protocol Length Info
-      2 0.296379587    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     0x8912   60     Ethernet II
+No.     Time           Source                Destination           Protocol      Length Info
+      2 0.296379587    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Ethernet II
 
 Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
@@ -98,11 +98,11 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
 Data (46 bytes)
-    Data: 022da00000001f840101c412f50304069f69656900000000000000000000000000000000…
+    Data: 022da00000001f840201c412f50304069f69656900000000000000000000000000000000…
     [Length: 46]
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 2d   L....... .......-
-0010  a0 00 00 00 1f 84 01 01  c4 12 f5 03 04 06 9f 69   ........ .......i
+0010  a0 00 00 00 1f 84 02 01  c4 12 f5 03 04 06 9f 69   ........ .......i
 0020  65 69 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ei...... ........
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
