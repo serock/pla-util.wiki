@@ -19,7 +19,7 @@ Network Membership Key set
 | MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
 | MMV | 14 | 1 | Management Message Version (`0x02`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa018`) |
-| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
 | MME | 19 &ndash; 40 | 22 | Management Message Entry |
 | MME PAD | 41 &ndash; 59 | 19 | MME padding (`0x00` &hellip; `0x00`) |
 
@@ -45,7 +45,11 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
 Mediaxtream Protocol (request)
     Management Message Version: 2
     Management Message Type: Set Key request (0xa018)
-    Fragmentation Management Information: 0x0000
+        .... .... .... ..00 = Two LSBs: request (0)
+    Fragmentation Management Information: 00:00
+        0000 .... = Number of Fragments: 0
+        .... 0000 = Fragment Number: 0
+        Fragmentation Message Sequence Number: 0
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
@@ -67,7 +71,7 @@ Mediaxtream Protocol (request)
 | MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
 | MMV | 14 | 1 | Management Message Version (`0x02`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa019`) |
-| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
 | MME | 19 &ndash; 22 | 4 | Management Message Entry |
 | MME PAD | 23 &ndash; 59 | 37 | MME padding (`0x00` &hellip; `0x00`) |
 
@@ -90,7 +94,11 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
 Mediaxtream Protocol (confirmation)
     Management Message Version: 2
     Management Message Type: Set Key confirmation (0xa019)
-    Fragmentation Management Information: 0x0000
+        .... .... .... ..01 = Two LSBs: confirmation (1)
+    Fragmentation Management Information: 00:00
+        0000 .... = Number of Fragments: 0
+        .... 0000 = Fragment Number: 0
+        Fragmentation Message Sequence Number: 0
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2

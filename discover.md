@@ -15,7 +15,7 @@ c4:12:f5:03:04:06 via PLC interface, HFID: computer-room
 | MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
 | MMV | 14 | 1 | Management Message Version (`0x01`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa070`) |
-| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
 | MME | 19 &ndash; 38 | 20 | Management Message Entry |
 | MME PAD | 39 &ndash; 59 | 21 | MME padding (`0x00` &hellip; `0x00`) |
 
@@ -36,10 +36,14 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: ff:ff:ff:ff:ff:ff
     Destination: ff:ff:ff:ff:ff:ff
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Mediaxtream Protocol (request)
+Mediaxtream Protocol
     Management Message Version: 1
     Management Message Type: Discover List request (0xa070)
-    Fragmentation Management Information: 0x0000
+        .... .... .... ..00 = Two LSBs: request (0)
+    Fragmentation Management Information: 00:00
+        0000 .... = Number of Fragments: 0
+        .... 0000 = Fragment Number: 0
+        Fragmentation Message Sequence Number: 0
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 1
@@ -63,7 +67,7 @@ One confirm is returned from each adapter, unless the adapter is
 | MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
 | MMV | 14 | 1 | Management Message Version (`0x02`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa071`) |
-| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
 | MME | &ndash; | 6 &ndash; 70 | Management Message Entry |
 | MME PAD | &ndash; | 0 &ndash; 35 | MME padding (`0x00` &hellip; `0x00`) |
 
@@ -86,10 +90,14 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Mediaxtream Protocol (confirmation)
+Mediaxtream Protocol
     Management Message Version: 2
     Management Message Type: Discover List confirmation (0xa071)
-    Fragmentation Management Information: 0x0000
+        .... .... .... ..01 = Two LSBs: confirmation (1)
+    Fragmentation Management Information: 00:00
+        0000 .... = Number of Fragments: 0
+        .... 0000 = Fragment Number: 0
+        Fragmentation Message Sequence Number: 0
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 1
@@ -112,10 +120,14 @@ Ethernet II, Src: c4:12:f5:03:04:06, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:06
     Type: Unknown (0x8912)
-Mediaxtream Protocol (confirmation)
+Mediaxtream Protocol
     Management Message Version: 2
     Management Message Type: Discover List confirmation (0xa071)
-    Fragmentation Management Information: 0x0000
+        .... .... .... ..01 = Two LSBs: confirmation (1)
+    Fragmentation Management Information: 00:00
+        0000 .... = Number of Fragments: 0
+        .... 0000 = Fragment Number: 0
+        Fragmentation Message Sequence Number: 0
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 1
