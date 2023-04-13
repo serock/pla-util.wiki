@@ -16,7 +16,7 @@ Device was restarted
 | MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
 | MMV | 14 | 1 | Management Message Version (`0x02`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa020`) |
-| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
 | MME | 19 &ndash; 23 | 5 | Management Message Entry |
 | MME PAD | 24 &ndash; 59 | 36 | MME padding (`0x00` &hellip; `0x00`) |
 
