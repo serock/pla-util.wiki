@@ -17,32 +17,39 @@ Device was restarted
 | MMV | 14 | 1 | Management Message Version (`0x02`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa020`) |
 | FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
-| MME | 19 &ndash; 23 | 5 | Management Message Entry |
-| MME PAD | 24 &ndash; 59 | 36 | MME padding (`0x00` &hellip; `0x00`) |
+| MME | 19 &ndash; 22 | 4 | Management Message Entry |
+| MME PAD | 23 &ndash; 59 | 37 | MME padding (`0x00` &hellip; `0x00`) |
 
 ### MME Details
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Unknown | 23 | 1 | Unknown (`0x01`) |
 
 ### Sample Packet Capture of Request Message
 ```
 No.     Time           Source                Destination           Protocol      Length Info
-      1 0.000000000    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Ethernet II
+      1 0.000000000    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Restart request
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 0220a00000001f8402010000000000000000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Restart request (0xa020)
+        .... .... .... ..00 = Two LSBs: request (0)
+    Fragmentation Management Information: 00:00
+        0000 .... = Number of Fragments: 0
+        .... 0000 = Fragment Number: 0
+        Fragmentation Message Sequence Number: 0
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 2
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 20   ......L. ....... 
-0010  a0 00 00 00 1f 84 02 01  00 00 00 00 00 00 00 00   ........ ........
+0010  a0 00 00 00 1f 84 02 00  00 00 00 00 00 00 00 00   ........ ........
 0020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
@@ -55,7 +62,7 @@ Data (46 bytes)
 | MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
 | MMV | 14 | 1 | Management Message Version (`0x02`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa021`) |
-| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
 | MME | 19 &ndash; 22 | 4 | Management Message Entry |
 | MME PAD | 23 &ndash; 59 | 37 | MME padding (`0x00` &hellip; `0x00`) |
 
@@ -68,16 +75,24 @@ Data (46 bytes)
 ### Sample Packet Capture of Confirm Message
 ```
 No.     Time           Source                Destination           Protocol      Length Info
-      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Ethernet II
+      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Restart confirmation
 
 Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 0221a00000001f8402000000000000000000000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Restart confirmation (0xa021)
+        .... .... .... ..01 = Two LSBs: confirmation (1)
+    Fragmentation Management Information: 00:00
+        0000 .... = Number of Fragments: 0
+        .... 0000 = Fragment Number: 0
+        Fragmentation Message Sequence Number: 0
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 2
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 89 12 02 21   L....... .......!
 0010  a0 00 00 00 1f 84 02 00  00 00 00 00 00 00 00 00   ........ ........
