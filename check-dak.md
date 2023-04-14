@@ -21,8 +21,8 @@ Device Access Key matches
 | MMV | 14 | 1 | Management Message Version (`0x02`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa05c`) |
 | FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
-| MME | 19 &ndash; 23 | 5 | Management Message Entry |
-| MME PAD | 24 &ndash; 59 | 36 | MME padding (`0x00` &hellip; `0x00`) |
+| MME | 19 &ndash; 24 | 6 | Management Message Entry |
+| MME PAD | 25 &ndash; 59 | 35 | MME padding (`0x00` &hellip; `0x00`) |
 
 ### MME Details for Request Message 1
 | Field | Octet Number | Field Size (Octets) | Definition |
