@@ -55,7 +55,7 @@ Mediaxtream Protocol (request)
         Sequence Number: 2
         Network Membership Key: 3b 7f d2 8c fe 17 6d 36 bd 52 6d c2 69 f4 6d 00
         Unknown: 0x00
-        Security Level: Secure (0x01)
+        Security Level: Secure (1)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 18   ......L. ........
 0010  a0 00 00 00 1f 84 02 3b  7f d2 8c fe 17 6d 36 bd   .......; .....m6.
