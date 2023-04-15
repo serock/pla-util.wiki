@@ -33,16 +33,27 @@ Station 1:
 ### Sample Packet Capture of Request Message
 ```
 No.     Time           Source                Destination           Protocol      Length Info
-      1 0.295963352    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Ethernet II
+      1 0.295963352    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Network Stats request
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
-Data (46 bytes)
-    Data: 022ca00000001f840200b0f2e695666b0300000000000000000000000000000000000000…
-    [Length: 46]
+Mediaxtream Protocol
+    Management Message Version: 2
+    Management Message Type: Network Stats request (0xa02c)
+        .... .... .... ..00 = Two LSBs: request (0)
+    Fragmentation Management Information: 00:00
+        0000 .... = Number of Fragments: 0
+        .... 0000 = Fragment Number: 0
+        Fragmentation Message Sequence Number: 0
+    Management Message Entry
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Sequence Number: 2
+        Unknown: 0x00
+        Network Identifier: 0x036b6695e6f2b0
+            ..00 .... = Security Level: Simple Connect (0)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 12 89 12 02 2c   ......L. .......,
 0010  a0 00 00 00 1f 84 02 00  b0 f2 e6 95 66 6b 03 00   ........ ....fk..
