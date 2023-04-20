@@ -19,27 +19,28 @@ Implementation Version: 1
 | MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x88e1`) |
 | MMV | 14 | 1 | Management Message Version (`0x01`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0x6034`) |
-| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
 | MME PAD | 19 &ndash; 59 | 41 | MME padding (`0x00` &hellip; `0x00`) |
 
 ### Sample Packet Capture of Request Message
 ```
 No.     Time           Source                Destination           Protocol    Length Info
-      1 0.503621980    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     HomePlug AV 60     CM_STA_CAP.REQ
+      1 0.503621980    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     HOMEPLUGAV  60     Get Station Capabilities request
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Destination: c4:12:f5:03:04:05
     Source: 4c:ed:fb:00:01:02
     Type: Homeplug AV (0x88e1)
-HomePlug AV protocol
-    MAC Management Header
-        .... ...1 = Version: 1.1 (1)
-        Type: CM_STA_CAP.REQ (0x6034)
-        Fragmentation Info: 0x0000
-            0000 .... = Fragment count: 0
-            .... 0000 = Fragment index: 0
-            Fragment Sequence number: 0
+HomePlug AV Protocol
+    Management Message Version: 1.1 (1)
+    Management Message Type: Get Station Capabilities request (0x6034)
+        011. .... .... .... = Three MSBs: Station -- Station (3)
+        .... .... .... ..00 = Two LSBs: request (0)
+    Fragmentation Management Information: 00:00
+        0000 .... = Number of Fragments: 0
+        .... 0000 = Fragment Number: 0
+        Fragmentation Message Sequence Number: 0
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 88 e1 01 34   ......L. .......4
 0010  60 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   `....... ........
@@ -55,7 +56,7 @@ HomePlug AV protocol
 | MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x88e1`) |
 | MMV | 14 | 1 | Management Message Version (`0x01`) |
 | MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0x6035`) |
-| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`0x0000`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
 | MME | 19 &ndash; 43 | 25 | Management Message Entry |
 | MME PAD | 44 &ndash; 59 | 16 | MME padding (`0x00` &hellip; `0x00`) |
 
@@ -82,21 +83,39 @@ HomePlug AV protocol
 ### Sample Packet Capture of Confirm Message
 ```
 No.     Time           Source                Destination           Protocol    Length Info
-      2 0.503880037    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     HomePlug AV 60     CM_STA_CAP.CNF
+      2 0.503880037    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     HOMEPLUGAV  60     Get Station Capabilities confirmation
 
 Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Destination: 4c:ed:fb:00:01:02
     Source: c4:12:f5:03:04:05
     Type: Homeplug AV (0x88e1)
-HomePlug AV protocol
-    MAC Management Header
-        .... ...1 = Version: 1.1 (1)
-        Type: CM_STA_CAP.CNF (0x6035)
-        Fragmentation Info: 0x0000
-            0000 .... = Fragment count: 0
-            .... 0000 = Fragment index: 0
-            Fragment Sequence number: 0
+HomePlug AV Protocol
+    Management Message Version: 1.1 (1)
+    Management Message Type: Get Station Capabilities confirmation (0x6035)
+        011. .... .... .... = Three MSBs: Station -- Station (3)
+        .... .... .... ..01 = Two LSBs: confirmation (1)
+    Fragmentation Management Information: 00:00
+        0000 .... = Number of Fragments: 0
+        .... 0000 = Fragment Number: 0
+        Fragmentation Message Sequence Number: 0
+    Management Message Entry
+        HomePlug AV Version: 2.0 (1)
+        MAC Address: c4:12:f5:03:04:05
+        Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
+        Auto Connect Capability: no (0)
+        Smoothing Capability: no (0)
+        CCo Capability: yes (1)
+        Proxy Capability: no (0)
+        Backup CCo Capability: yes (1)
+        Soft Handover Capability: no (0)
+        Two-Symbol Frame Control Capability: no (0)
+        Maximum Frame Length: 2501.12 microseconds
+        HomePlug 1.1 Capability: yes (1)
+        HomePlug 1.0 Interoperability: no (0)
+        Regulatory Capability: North America only (0)
+        Bidirectional Bursting Capability: Selective ACK only (1)
+        Implementation Version: 1
 
 0000  4c ed fb 00 01 02 c4 12  f5 03 04 05 88 e1 01 35   L....... .......5
 0010  60 00 00 01 c4 12 f5 03  04 05 00 1f 84 00 00 01   `....... ........
