@@ -27,11 +27,8 @@ Station 1:
 | --- | :---: | :---: | --- |
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
-| Unknown<sup>1</sup> | 23 | 1 | Unknown (`0x00`) |
+| Unknown<sup>[1]</sup> | 23 | 1 | Unknown (`0x00`) |
 | NID | 24 &ndash; 30 | 7 | `0x036b6695e6f2b0` : Default NID of `HomePlugAV` network password and Simple Connect security level |
-
-<sup>1</sup> The field appears to be unused. Any value from `0x00` through `0xff` included in a request does not affect the data returned in
-a confirmation message.
 
 ### Sample Packet Capture of Request Message
 ```
@@ -139,3 +136,8 @@ Mediaxtream Protocol
 0020  65 69 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ei...... ........
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
+
+---
+
+<sup>[1]</sup> The field appears to be unused. Any value from `0x00` through `0xff` included in a request does not affect the data returned in
+a confirmation message.
