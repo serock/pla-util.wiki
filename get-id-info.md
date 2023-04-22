@@ -21,7 +21,7 @@ MCS:                 MIMO_WITH_BEAM_FORMING
 ### Sample Packet Capture of Request Message
 ```
 No.     Time           Source                Destination           Protocol    Length Info
-      1 0.504442250    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     HOMEPLUGAV  60     Get Station Identification Information request
+      1 0.504442250    4c:ed:fb:00:01:02     c4:12:f5:03:04:05     HOMEPLUGAV  60     Station Identification Information request
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
@@ -30,7 +30,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: c4:12:f5:03:04:05
     Type: Homeplug AV (0x88e1)
 HomePlug AV Protocol
     Management Message Version: 1.1 (1)
-    Management Message Type: Get Station Identification Information request (0x6060)
+    Management Message Type: Station Identification Information request (0x6060)
         011. .... .... .... = Three MSBs: Station -- Station (3)
         .... .... .... ..00 = Two LSBs: request (0)
     Fragmentation Management Information: 00:00
@@ -87,7 +87,7 @@ HomePlug AV Protocol
 ### Sample Packet Capture of Confirm Message
 ```
 No.     Time           Source                Destination           Protocol    Length Info
-      2 0.504730178    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     HOMEPLUGAV  77     Get Station Identification Information confirmation
+      2 0.504730178    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     HOMEPLUGAV  77     Station Identification Information confirmation
 
 Frame 2: 77 bytes on wire (616 bits), 77 bytes captured (616 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
@@ -96,7 +96,7 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Type: Homeplug AV (0x88e1)
 HomePlug AV Protocol
     Management Message Version: 1.1 (1)
-    Management Message Type: Get Station Identification Information confirmation (0x6061)
+    Management Message Type: Station Identification Information confirmation (0x6061)
         011. .... .... .... = Three MSBs: Station -- Station (3)
         .... .... .... ..01 = Two LSBs: confirmation (1)
     Fragmentation Management Information: 00:00
