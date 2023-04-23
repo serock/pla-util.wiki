@@ -29,7 +29,7 @@ c4:12:f5:03:04:06 via PLC interface, HFID: computer-room
 ### Sample Packet Capture of Request Message
 ```
 No.     Time           Source                Destination           Protocol      Length Info
-      1 0.000000000    4c:ed:fb:00:01:02     ff:ff:ff:ff:ff:ff     MEDIAXTREAM   60     Discover List request
+      1 0.000000000    4c:ed:fb:00:01:02     ff:ff:ff:ff:ff:ff     MEDIAXTREAM   60     Discover request
 
 Frame 1: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: ff:ff:ff:ff:ff:ff
@@ -38,7 +38,7 @@ Ethernet II, Src: 4c:ed:fb:00:01:02, Dst: ff:ff:ff:ff:ff:ff
     Type: Unknown (0x8912)
 Mediaxtream Protocol
     Management Message Version: 1
-    Management Message Type: Discover List request (0xa070)
+    Management Message Type: Discover request (0xa070)
         .... .... .... ..00 = Two LSBs: request (0)
     Fragmentation Management Information: 00:00
         0000 .... = Number of Fragments: 0
@@ -83,7 +83,7 @@ One confirm is returned from each adapter, unless the adapter is
 ### Sample Packet Captures of Confirm Messages
 ```
 No.     Time           Source                Destination           Protocol      Length Info
-      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Discover List confirmation
+      2 0.001705505    c4:12:f5:03:04:05     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Discover confirmation
 
 Frame 2: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
@@ -92,7 +92,7 @@ Ethernet II, Src: c4:12:f5:03:04:05, Dst: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
 Mediaxtream Protocol
     Management Message Version: 2
-    Management Message Type: Discover List confirmation (0xa071)
+    Management Message Type: Discover confirmation (0xa071)
         .... .... .... ..01 = Two LSBs: confirmation (1)
     Fragmentation Management Information: 00:00
         0000 .... = Number of Fragments: 0
@@ -113,7 +113,7 @@ Mediaxtream Protocol
 
 ```
 No.     Time           Source                Destination           Protocol      Length Info
-      3 0.003109117    c4:12:f5:03:04:06     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Discover List confirmation
+      3 0.003109117    c4:12:f5:03:04:06     4c:ed:fb:00:01:02     MEDIAXTREAM   60     Discover confirmation
 
 Frame 3: 60 bytes on wire (480 bits), 60 bytes captured (480 bits) on interface eth0, id 0
 Ethernet II, Src: c4:12:f5:03:04:06, Dst: 4c:ed:fb:00:01:02
@@ -122,7 +122,7 @@ Ethernet II, Src: c4:12:f5:03:04:06, Dst: 4c:ed:fb:00:01:02
     Type: Unknown (0x8912)
 Mediaxtream Protocol
     Management Message Version: 2
-    Management Message Type: Discover List confirmation (0xa071)
+    Management Message Type: Discover confirmation (0xa071)
         .... .... .... ..01 = Two LSBs: confirmation (1)
     Fragmentation Management Information: 00:00
         0000 .... = Number of Fragments: 0
