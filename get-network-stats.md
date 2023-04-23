@@ -51,7 +51,7 @@ Mediaxtream Protocol
     Management Message Entry
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
-        Unknown: 0x00
+        Unknown: 0
         Network Identifier: 0x036b6695e6f2b0
             ..00 .... = Security Level: Simple Connect (0)
 
