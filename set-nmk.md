@@ -11,7 +11,7 @@ $ pla-util set-nmk PeoplesaynothingisimpossiblebutIdonothingeveryday
 Network Membership Key set
 ```
 
-## Request Message
+## Request Message (Set Default NID)
 | Field | Octet Number | Field Size (Octets) | Definition |
 | --- | :---: | :---: | --- |
 | ODA | 0 &ndash; 5 | 6 | Original Destination Address |
@@ -29,10 +29,31 @@ Network Membership Key set
 | OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
 | Seq Num | 22 | 1 | Sequence Number |
 | NMK | 23 &ndash; 38 | 16 | Network Membership Key |
-| Unknown | 39 | 1 | Unknown (`0x00`) |
+| NID Type | 39 | 1 | `0x00` : Default |
 | Security | 40 | 1 | `0x00` : Simple Connect<br />`0x01` : Secure |
 
-### Sample Packet Capture of Request Message
+## Request Message (Set Non-Default NID)<sup>[1]</sup>
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| ODA | 0 &ndash; 5 | 6 | Original Destination Address |
+| OSA | 6 &ndash; 11 | 6 | Original Source Address |
+| MTYPE | 12 &ndash; 13 | 2 | IEEE-assigned Ethertype (`0x8912`) |
+| MMV | 14 | 1 | Management Message Version (`0x02`) |
+| MMTYPE | 15 &ndash; 16 | 2 | Management Message Type (`0xa018`) |
+| FMI | 17 &ndash; 18 | 2 | Fragmentation Management Information (`00:00`) |
+| MME | 19 &ndash; 62 | 44 | Management Message Entry |
+
+### MME Details
+| Field | Octet Number | Field Size (Octets) | Definition |
+| --- | :---: | :---: | --- |
+| OUI | 19 &ndash; 21 | 3 | Organizationally Unique Identifier (`00:1f:84` &ndash; Gigle Semiconductor) |
+| Seq Num | 22 | 1 | Sequence Number |
+| NMK | 23 &ndash; 38 | 16 | Network Membership Key |
+| NID Type | 39 | 1 | `0x01` : Non-default |
+| NID | 40 &ndash; 46 | 7 | Non-default NID |
+| Unknown | 47 &ndash; 62 | 16 | Unknown |
+
+### Sample Packet Capture of Request Message (Set Default NID)
 ```
 No.     Time           Source                Destination           Protocol      Length Info
       1 49.523898548   4c:ed:fb:00:01:02     c4:12:f5:03:04:05     MEDIAXTREAM   60     Set Key request
@@ -54,7 +75,7 @@ Mediaxtream Protocol (request)
         Organizationally Unique Identifier: 00:1f:84 (Gigle Semiconductor)
         Sequence Number: 2
         Network Membership Key: 3b 7f d2 8c fe 17 6d 36 bd 52 6d c2 69 f4 6d 00
-        Unknown: 0x00
+        NID Type: Default (0)
         Security Level: Secure (1)
 
 0000  c4 12 f5 03 04 05 4c ed  fb 00 01 02 89 12 02 18   ......L. ........
@@ -108,3 +129,7 @@ Mediaxtream Protocol (confirmation)
 0020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00   ........ ........
 0030  00 00 00 00 00 00 00 00  00 00 00 00               ........ ....
 ```
+
+---
+
+<sup>[1]</sup> Setting a non-default NID might be obsolete and/or forbidden.
