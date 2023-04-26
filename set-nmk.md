@@ -132,4 +132,5 @@ Mediaxtream Protocol (confirmation)
 
 ---
 
-<sup>[1]</sup> Setting a non-default NID might be obsolete and/or forbidden.
+<sup>[1]</sup> According to the *HomePlug AV Specification*, support for a non-default NID is optional.
+It appears that the D-Link DHP-700AV does not support a non-default NID in the request message.
