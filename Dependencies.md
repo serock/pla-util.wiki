@@ -3,18 +3,18 @@ This page documents the package names of dependencies from various Linux distrib
 ## Build Dependencies
 The following table shows packages that provide the software used when building `pla-util`: 
 
-| Software | Debian / Raspbian / Ubuntu | Fedora | Mageia (64-bit) | Mageia (32-bit) | openSUSE |
-| --- | :---: | :---: | :---: | :---: | :---: |
-| GNAT | `gnat` | `gcc-gnat` | `gcc-gnat` | `gcc-gnat` | `gcc-ada` |
-| GPRBuild | `gprbuild` | `gprbuild` | &ndash; | &ndash; | &ndash; |
-| libpcap | `libpcap-dev` | `libpcap-devel` | `lib64pcap-devel` | `libpcap-devel` | `libpcap-devel` |
+| Software | Arch | Debian /<br />Raspbian /<br />Ubuntu | Fedora | Mageia (64-bit) | Mageia (32-bit) | openSUSE |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| GNAT | `gcc-ada` | `gnat` | `gcc-gnat` | `gcc-gnat` | `gcc-gnat` | `gcc-ada` |
+| GPRBuild | &ndash; | `gprbuild` | `gprbuild` | &ndash; | &ndash; | &ndash; |
+| libpcap | `libpcap` | `libpcap-dev` | `libpcap-devel` | `lib64pcap-devel` | `libpcap-devel` | `libpcap-devel` |
 
 ## Run-Time Dependencies
 The following table shows packages that provide the software needed to run `pla-util`:
 
-| Software | Debian / Raspbian / Ubuntu | Fedora | Mageia (64-bit) | Mageia (32-bit) | openSUSE |
-| --- | :---: | :---: | :---: | :---: | :---: |
-| libpcap | `libpcap0.8` | `libpcap` | `lib64pcap1` | `libpcap1` | `libpcap1` |
+| Software | Arch | Debian /<br />Raspbian /<br />Ubuntu | Fedora | Mageia<br />(64-bit) | Mageia<br />(32-bit) | openSUSE |
+| --- | :---: |  :---: | :---: | :---: | :---: | :---: |
+| libpcap | `libpcap` | `libpcap0.8` | `libpcap` | `lib64pcap1` | `libpcap1` | `libpcap1` |
 
 ## Other Dependencies
 The following other packages may be needed:
