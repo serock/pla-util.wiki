@@ -3,7 +3,7 @@ This page documents the package names of dependencies from various Linux distrib
 ## Build Dependencies
 The following table shows packages that provide the software used when building `pla-util`: 
 
-| Software | Arch | Debian /<br />Raspbian /<br />Ubuntu | Fedora | Mageia (64-bit) | Mageia (32-bit) | openSUSE |
+| Software | Arch | Debian /<br />Raspbian /<br />Ubuntu | Fedora | Mageia<br />(64-bit) | Mageia<br />(32-bit) | openSUSE |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | GNAT | `gcc-ada` | `gnat` | `gcc-gnat` | `gcc-gnat` | `gcc-gnat` | `gcc-ada` |
 | GPRBuild | &ndash; | `gprbuild` | `gprbuild` | &ndash; | &ndash; | &ndash; |
