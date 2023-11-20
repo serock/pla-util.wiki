@@ -15,4 +15,5 @@
 * [set-nmk](set-nmk)
 
 **Other Pages**
+* [Binary Packages](Binary-Packages)
 * [Dependencies](Dependencies)
