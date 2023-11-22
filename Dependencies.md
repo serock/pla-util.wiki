@@ -4,7 +4,7 @@ This page documents the package names of dependencies from various Linux distrib
 The following table shows packages that provide the software used when building `pla-util`: 
 
 | Distro | GNAT | GPRBuild | libpcap |
-| --- | :---: | :---: | :---: |
+| --- | --- | --- | --- |
 | Arch | `gcc-ada` | &ndash; | `libpcap` |
 | Debian /<br />Raspbian /<br />Ubuntu | `gnat` | `gprbuild` | `libpcap-dev` |
 | Fedora | `gcc-gnat` | `gprbuild` | `libpcap-devel` |
@@ -16,7 +16,7 @@ The following table shows packages that provide the software used when building 
 The following table shows packages that provide the software needed to run `pla-util`:
 
 | Distro | libpcap |
-| --- | :---: |
+| --- | --- |
 | Arch | `libpcap` |
 | Debian /<br />Raspbian /<br />Ubuntu | `libpcap0.8` |
 | Fedora | `libpcap` |
@@ -24,20 +24,24 @@ The following table shows packages that provide the software needed to run `pla-
 | Mageia (32-bit) | `libpcap1` |
 | openSUSE | `libpcap1` |
 
-## Other Dependencies
-The following other packages may be needed:
+## Additional Dependencies
+The following additional packages may be needed:
 
-* `bash-completion` &ndash; Needed for the `pla-util` Bash completion script
-* `libcap-ng-utils` &ndash; Provides the `filecap` utility.
+| Package | Reason |
+| --- | --- |
+| `bash-completion` | Needed for the `pla-util` Bash completion script. |
+| `libcap-ng-utils` | Provides the `filecap` utility. |
+| `make` | Simplifies building with `gnatmake`. |
 
 ## Example Commands
-The following table shows how to install build dependencies:
+The following table shows example commands that install build dependencies:
 
 | Distro | Command |
 | --- | --- |
-| Arch | `sudo pacman -S gcc-ada libpcap` |
-| Debian /<br />Raspbian /<br />Ubuntu | `sudo apt install gprbuild gnat libpcap-dev` |
-| Fedora | `sudo dnf install gprbuild gcc-gnat libpcap-devel` |
-| Mageia (64-bit) | `sudo dnf install gcc-gnat lib64pcap-devel` |
-| Mageia (32-bit) | `sudo dnf install gcc-gnat libpcap-devel` |
-| openSUSE | `sudo zypper install gcc-ada libpcap-devel` |
+| Arch | `sudo pacman -S gcc-ada libpcap make` |
+| Debian /<br />Ubuntu | `sudo apt install gprbuild gnat libpcap-dev make` |
+| Fedora | `sudo dnf install gprbuild gcc-gnat libpcap-devel make` |
+| Mageia (64-bit) | `sudo dnf install gcc-gnat lib64pcap-devel make` |
+| Mageia (32-bit) | `sudo dnf install gcc-gnat libpcap-devel make` |
+| openSUSE | `sudo zypper install gcc-ada libpcap-devel make` |
+| Raspbian | `sudo apt install gprbuild gnat libpcap-dev` |
