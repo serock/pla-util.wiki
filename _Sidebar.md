@@ -17,3 +17,4 @@
 **Other Pages**
 * [Binary Packages](Binary-Packages)
 * [Dependencies](Dependencies)
+* [Package Diagram](Package-Diagram)
