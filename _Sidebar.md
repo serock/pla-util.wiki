@@ -18,3 +18,4 @@
 * [Binary Packages](Binary-Packages)
 * [Dependencies](Dependencies)
 * [Package Diagram](Package-Diagram)
+* [pla‐util on OpenWrt](pla‐util-on-OpenWrt)
