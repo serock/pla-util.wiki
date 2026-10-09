@@ -1,0 +1,1 @@
+Alexander Lais ([peanball](https://github.com/peanball)) posted [Powerline Connection Speed Monitoring via \`pla-util\`](https://peanball.net/2023/08/powerline-monitoring/), which includes details on how he runs `pla-util` in a Docker container on his Raspberry Pi 4 router running OpenWrt.
